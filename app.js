@@ -1294,6 +1294,14 @@
   }
 
   function fmtAxisPrice(v, decimals) {
+    if (window.innerWidth <= 768 && isInr() && Math.abs(v) >= 1000) {
+      const a = Math.abs(v);
+      const sign = v < 0 ? '\u2212' : '';
+      const trim = (x) => String(Math.round(x * 100) / 100);
+      if (a >= 1e7) return sign + '\u20b9' + trim(a / 1e7) + 'Cr';
+      if (a >= 1e5) return sign + '\u20b9' + trim(a / 1e5) + 'L';
+      return sign + '\u20b9' + trim(a / 1e3) + 'K';
+    }
     if (Math.abs(v) >= 1000 && decimals <= 2) {
       return v.toLocaleString(ccyLocale(), { maximumFractionDigits: decimals === 2 ? 0 : decimals });
     }
@@ -1417,8 +1425,8 @@
 
     const priceVals = [];
     data.forEach((d) => {
-      if (isNum(d.cash)) priceVals.push(d.cash / u.divisor);
-      if (has3m && isNum(d.threeMonth)) priceVals.push(d.threeMonth / u.divisor);
+      if (isNum(d.cash)) priceVals.push(d.cash / u.divisor * currencyRate());
+      if (has3m && isNum(d.threeMonth)) priceVals.push(d.threeMonth / u.divisor * currencyRate());
     });
     const minP = Math.min(...priceVals);
     const maxP = Math.max(...priceVals);
@@ -1485,7 +1493,7 @@
     drawXDateTicks(svg, data.map((d) => fmtDateCompact(d.date)), xOf, pad.top + plotH, plotW);
 
     // Subtle Cash Area Wash
-    const cashPts = data.map((d, i) => (isNum(d.cash) ? [xOf(i), yOf(d.cash / u.divisor)] : null)).filter(Boolean);
+    const cashPts = data.map((d, i) => (isNum(d.cash) ? [xOf(i), yOf(d.cash / u.divisor * currencyRate())] : null)).filter(Boolean);
     if (cashPts.length >= 2) {
       const areaD = `M ${cashPts[0][0].toFixed(1)},${(pad.top + plotH).toFixed(1)} L ${cashPts.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' L ')} L ${cashPts[cashPts.length - 1][0].toFixed(1)},${(pad.top + plotH).toFixed(1)} Z`;
       svgEl('path', { d: areaD, fill: 'var(--chart-cash-fill)' }, svg);
@@ -1493,7 +1501,7 @@
 
     // 3M Dashed Series
     if (has3m) {
-      const p3 = data.map((d, i) => (isNum(d.threeMonth) ? `${xOf(i).toFixed(1)},${yOf(d.threeMonth / u.divisor).toFixed(1)}` : null)).filter(Boolean).join(' ');
+      const p3 = data.map((d, i) => (isNum(d.threeMonth) ? `${xOf(i).toFixed(1)},${yOf(d.threeMonth / u.divisor * currencyRate()).toFixed(1)}` : null)).filter(Boolean).join(' ');
       svgEl('polyline', {
         fill: 'none', stroke: 'var(--chart-3m)', 'stroke-width': 1.6,
         'stroke-dasharray': '4 3', 'stroke-linejoin': 'round', points: p3,
@@ -1533,7 +1541,7 @@
 
       if (isNum(d.cash)) {
         dotCash.setAttribute('cx', cx);
-        dotCash.setAttribute('cy', yOf(d.cash / u.divisor));
+        dotCash.setAttribute('cy', yOf(d.cash / u.divisor * currencyRate()));
         dotCash.setAttribute('opacity', 1);
       } else {
         dotCash.setAttribute('opacity', 0);
@@ -1541,7 +1549,7 @@
 
       if (has3m && isNum(d.threeMonth)) {
         dot3m.setAttribute('cx', cx);
-        dot3m.setAttribute('cy', yOf(d.threeMonth / u.divisor));
+        dot3m.setAttribute('cy', yOf(d.threeMonth / u.divisor * currencyRate()));
         dot3m.setAttribute('opacity', 1);
       } else {
         dot3m.setAttribute('opacity', 0);
@@ -1556,7 +1564,7 @@
         ${isNum(sp) ? `<div class="tt-row"><span class="tt-label">Spread</span><span class="tt-val">${esc(fmtSignedPrice(sp, m))}</span></div>` : ''}
         ${isNum(d.stock) ? `<div class="tt-foot">Stock: ${esc(fmtStock(d.stock))} t</div>` : ''}`;
 
-      positionTooltip(tooltip, cx, isNum(d.cash) ? yOf(d.cash / u.divisor) : pad.top + 30, width, height);
+      positionTooltip(tooltip, cx, isNum(d.cash) ? yOf(d.cash / u.divisor * currencyRate()) : pad.top + 30, width, height);
     };
 
     attachPointerOverlay(frame, svg, pad, plotW, plotH, data.length, xOf, updateHover);
@@ -1671,9 +1679,9 @@
 
     const allVals = [];
     curve.forEach((c) => {
-      allVals.push(c.price / u.divisor);
-      if (showRange && isNum(c.high)) allVals.push(c.high / u.divisor);
-      if (showRange && isNum(c.low)) allVals.push(c.low / u.divisor);
+      allVals.push(c.price / u.divisor * currencyRate());
+      if (showRange && isNum(c.high)) allVals.push(c.high / u.divisor * currencyRate());
+      if (showRange && isNum(c.low)) allVals.push(c.low / u.divisor * currencyRate());
     });
     const minP = Math.min(...allVals);
     const maxP = Math.max(...allVals);
@@ -1696,12 +1704,12 @@
       t.textContent = fmtAxisPrice(tick, u.decimals);
     });
 
-    const frontY = yOf(curve[0].price / u.divisor);
+    const frontY = yOf(curve[0].price / u.divisor * currencyRate());
     const curveColor = sKey === 'contango' ? 'var(--contango)' : sKey === 'backwardation' ? 'var(--backwardation)' : 'var(--chart-cash)';
     const fillColor = sKey === 'contango' ? 'var(--chart-contango-fill)' : sKey === 'backwardation' ? 'var(--chart-back-fill)' : 'transparent';
 
     // Shaded delta area between curve and front-month reference level
-    const pts = curve.map((c, i) => [xOf(i), yOf(c.price / u.divisor)]);
+    const pts = curve.map((c, i) => [xOf(i), yOf(c.price / u.divisor * currencyRate())]);
     const polyPts = pts.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' L ');
     const areaD = `M ${pts[0][0].toFixed(1)},${frontY.toFixed(1)} L ${polyPts} L ${pts[pts.length - 1][0].toFixed(1)},${frontY.toFixed(1)} Z`;
     svgEl('path', { d: areaD, fill: fillColor }, svg);
@@ -1718,8 +1726,8 @@
       curve.forEach((c, i) => {
         if (isNum(c.high) && isNum(c.low) && c.high > c.low) {
           const cx = xOf(i);
-          const yh = yOf(c.high / u.divisor);
-          const yl = yOf(c.low / u.divisor);
+          const yh = yOf(c.high / u.divisor * currencyRate());
+          const yl = yOf(c.low / u.divisor * currencyRate());
           svgEl('line', { x1: cx, y1: yh, x2: cx, y2: yl, stroke: 'var(--chart-whisker)', 'stroke-width': 1.4 }, svg);
           svgEl('line', { x1: cx - 3.5, y1: yh, x2: cx + 3.5, y2: yh, stroke: 'var(--chart-whisker)', 'stroke-width': 1.4 }, svg);
           svgEl('line', { x1: cx - 3.5, y1: yl, x2: cx + 3.5, y2: yl, stroke: 'var(--chart-whisker)', 'stroke-width': 1.4 }, svg);
@@ -1752,7 +1760,7 @@
       }
       const c = curve[idx];
       const cx = xOf(idx);
-      const cy = yOf(c.price / u.divisor);
+      const cy = yOf(c.price / u.divisor * currencyRate());
       crossLine.setAttribute('x1', cx);
       crossLine.setAttribute('x2', cx);
       crossLine.setAttribute('opacity', 1);
@@ -2196,9 +2204,10 @@
       const id = row.dataset.metalId || row.dataset.rowId || row.dataset.id;
       const m = state.metalsById.get(id);
       if (!m || !m.intraday) return;
-      const cell = row.querySelector('.metal-cell, .metal-name, td');
+      const cell = row.querySelector('.metal-info') || row.querySelector('.metal-cell, td');
       if (!cell || cell.querySelector('.intraday-line')) return;
-      cell.insertAdjacentHTML('beforeend', intradayHtml(m, false));
+      const anchor = cell.classList.contains('metal-cell') ? (cell.querySelector('.metal-info') || cell) : cell;
+      anchor.insertAdjacentHTML('beforeend', intradayHtml(m, false));
     });
     const sel = state.metalsById.get(state.selectedId);
     const panel = document.getElementById('detail-panel') || document.querySelector('.detail-panel, .contract-detail');
