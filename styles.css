@@ -2502,101 +2502,6 @@ th[aria-sort="descending"] .sort-ind::before { opacity: 0.2; }
   .unit-toggle { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .unit-btn { height: 40px; }
 
-  /* Metals table -> stacked cards */
-  .table-scroll { overflow-x: visible; }
-  .metals-table,
-  .metals-table tbody { display: block; width: 100%; min-width: 0 !important; }
-  .metals-table thead { display: none; }
-  .metals-table tbody { padding: 10px; display: flex; flex-direction: column; gap: 10px; }
-
-  .group-divider-row { display: block; padding: 8px 2px 0; }
-  .group-divider-row td { display: block; padding: 6px 10px; border: none; background: transparent; }
-  .group-divider-row__inner { flex-direction: column; align-items: flex-start; gap: 2px; }
-
-  .metal-row {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px 14px;
-    padding: 14px 14px 14px 16px;
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    background: var(--surface);
-    position: relative;
-  }
-  .metal-row td {
-    display: block;
-    padding: 0 !important;
-    background: transparent !important;
-    border: none;
-    text-align: left !important;
-    min-width: 0;
-    white-space: normal !important;
-  }
-  .metals-table tbody td.cell-metal,
-  .metals-table thead th.is-sticky-col {
-    position: static !important;
-    box-shadow: none !important;
-  }
-  .metal-row.is-selected { border-color: var(--accent); }
-  .metal-row.is-selected::before {
-    content: '';
-    position: absolute;
-    left: 0; top: 10px; bottom: 10px;
-    width: 3px;
-    background: var(--accent);
-    border-radius: 0 2px 2px 0;
-  }
-  .metal-row td.cell-metal { grid-column: 1 / -1; padding-bottom: 10px !important; border-bottom: 1px solid var(--border); }
-  .metal-row .metal-sym { width: 34px; height: 34px; font-size: 11px; }
-  .metal-row .metal-name { font-size: 15px; white-space: normal; overflow: visible; }
-  .metal-row .metal-sub { font-size: 11.5px; }
-  .metal-row .metal-cell { align-items: flex-start; flex-wrap: nowrap; }
-  .metal-row .metal-info { flex: 1 1 auto; }
-
-  .metal-row td.cell-num::before,
-  .metal-row td.cell-spark::before {
-    display: block;
-    font-family: var(--font-sans);
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.07em;
-    text-transform: uppercase;
-    color: var(--ink-muted);
-    margin-bottom: 3px;
-  }
-  .metal-row td:nth-child(2) { grid-column: 1 / -1; }
-  .metal-row td:nth-child(2)::before { content: 'Cash / Front'; }
-  .metal-row td:nth-child(2) .price-primary { font-size: 22px; font-weight: 600; }
-  .metal-row td:nth-child(3)::before { content: '3-Month'; }
-  .metal-row td:nth-child(3) .price-secondary { font-size: 15px; color: var(--ink); }
-  .metal-row td:nth-child(4)::before { content: '1D Change'; }
-  .metal-row td:nth-child(4) .chg-val,
-  .metal-row td:nth-child(4) .chg-pct { display: inline-block; font-size: 13.5px; }
-  .metal-row td:nth-child(4) .chg-pct { margin-left: 6px; }
-  .metal-row td:nth-child(5)::before { content: 'Cash\2013 3M Spread'; }
-  .metal-row td:nth-child(5) .spread-val { display: block; font-size: 14px; margin-bottom: 4px; }
-  .metal-row td:nth-child(6)::before { content: 'LME Stock (t)'; }
-  .metal-row td:nth-child(6) .stock-main { display: block; font-size: 14px; }
-  .metal-row td:nth-child(6) .stock-chg { display: block; font-size: 12px; }
-  .metal-row td.cell-spark { text-align: left !important; }
-  .metal-row td.cell-spark::before { content: 'Trend / Curve'; }
-  .metal-row td.cell-spark svg { max-width: 100%; height: auto; }
-  .metal-row td.cell-src { position: absolute; top: 14px; right: 12px; }
-  .metal-row td.cell-src .src-link { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; }
-
-  /* Intraday line: sits under the metal name, wraps instead of running across columns */
-  .metal-row .intraday-line {
-    flex: 1 0 100%;
-    display: flex;
-    flex-wrap: wrap;
-    white-space: normal;
-    margin: 8px 0 0;
-    gap: 2px 8px;
-    font-size: 12px;
-  }
-  .intraday-line { white-space: normal; flex-wrap: wrap; }
-  .intraday-line--detail { margin: 12px 0 4px; }
-
   /* Detail panel */
   .panel--detail { padding: 16px 14px 18px; }
   .readout-grid { gap: 10px; }
@@ -2672,4 +2577,108 @@ th[aria-sort="descending"] .sort-ind::before { opacity: 0.2; }
 @media (max-width: 480px) {
   .date-full { display: none; }
   .date-short { display: inline; }
+}
+
+
+/* ==========================================================================
+   Metals table at the top of the page + real horizontally scrollable table on mobile
+   ========================================================================== */
+.workspace--detail { grid-template-columns: minmax(0, 1fr); }
+.panel--table { width: 100%; }
+
+@media (max-width: 768px) {
+  /* Compact top so the table starts above the fold */
+  .market-strip__inner { padding-block: 4px; gap: 2px; }
+  .market-strip { font-size: 10.5px; }
+  .masthead { padding-top: 8px; padding-bottom: 8px; }
+  .masthead__inner { gap: 8px; }
+  .masthead__kicker { display: none; }
+  .masthead__title { font-size: 22px; line-height: 1.15; }
+  .masthead__subtitle { display: none; }
+  .masthead__actions { display: flex; flex-direction: row; flex-wrap: nowrap; align-items: stretch; gap: 8px; width: 100%; }
+  .refresh-ctl { flex: 1 1 auto; width: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; padding: 4px 6px 4px 10px; }
+  .refresh-ctl__btn { height: 32px; padding: 0 10px; }
+  .refresh-ctl__checked, .refresh-ctl__live { display: none; }
+  .theme-toggle { width: auto; flex: 0 0 auto; height: auto; min-height: 40px; padding: 0 10px; font-size: 0; gap: 0; }
+  .theme-toggle svg { width: 16px; height: 16px; }
+  .masthead__rule { display: none; }
+
+  /* Compact toolbar: tabs row, then search + currency row, then units + FX row */
+  .main-content { gap: 10px; }
+  .controls-bar { padding: 8px; gap: 8px; }
+  .group-tab { height: 36px; }
+  .controls-right { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+  .search-field { grid-column: 1; }
+  .search-field__input { height: 38px; }
+  .currency-ctl { grid-column: 2; width: auto; display: flex; }
+  .currency-toggle { width: auto; display: inline-flex; }
+  .currency-toggle .unit-btn { height: 38px; padding: 0 10px; }
+  .currency-ctl .fx-pill { display: none; }
+  .controls-right > .unit-toggle { grid-column: 1 / -1; }
+  .unit-btn { height: 36px; }
+
+  .panel__bar { padding: 10px 12px; }
+
+  /* Real table, horizontally scrollable */
+  .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+  .metals-table { display: table; width: auto; min-width: 860px !important; table-layout: auto; }
+  .metals-table thead { display: table-header-group; }
+  .metals-table tbody { display: table-row-group; padding: 0; }
+  .metals-table tr, .metal-row { display: table-row; }
+  .metals-table th, .metals-table td, .metal-row td {
+    display: table-cell;
+    padding: 10px 12px !important;
+    white-space: nowrap !important;
+    font-variant-numeric: tabular-nums;
+    vertical-align: middle;
+    position: static;
+  }
+  .metal-row td::before { content: none !important; display: none !important; }
+  .metal-row { border: none; border-radius: 0; background: transparent; padding: 0; }
+  .metal-row.is-selected::before { content: none; }
+  .metal-row td.cell-src { position: static; }
+  .metal-row td.cell-src .src-link { width: auto; height: auto; }
+  .metal-row .metal-name { font-size: 13px; white-space: nowrap; }
+  .metal-row .metal-sym { width: 28px; height: 28px; font-size: 10px; }
+  .metal-row td:nth-child(2) .price-primary { font-size: 13px; font-weight: 600; }
+  .metal-row td:nth-child(3) .price-secondary { font-size: 12.5px; }
+  .group-divider-row { display: table-row; padding: 0; }
+  .group-divider-row td { display: table-cell; padding: 6px 12px; }
+  .group-divider-row__inner { flex-direction: row; align-items: center; gap: 12px; position: sticky; left: 12px; width: max-content; }
+
+  .metal-row .intraday-line, .metal-info > .intraday-line { flex: 1 0 100%; white-space: nowrap; margin-top: 3px; font-size: 10.5px; }
+  .metal-info > .intraday-line .intraday-line__label { white-space: nowrap; }
+
+  /* Sticky Metal column */
+  .metals-table thead th.is-sticky-col,
+  .metals-table tbody td.cell-metal {
+    position: sticky !important;
+    left: 0;
+    z-index: 2;
+    background: var(--surface) !important;
+    border-right: 1px solid var(--border-strong, var(--border));
+    box-shadow: var(--shadow-sticky) !important;
+    min-width: 150px;
+    max-width: 170px;
+  }
+  .metals-table thead th.is-sticky-col { z-index: 3; background: var(--surface-alt) !important; }
+  .metal-row:hover td.cell-metal { background: var(--surface-hover) !important; }
+  .metal-row.is-selected td.cell-metal { background: var(--surface-selected) !important; }
+  .metal-cell { flex-wrap: wrap; }
+}
+
+@media (max-width: 768px) {
+  .metals-table thead th.is-sticky-col,
+  .metals-table tbody td.cell-metal { min-width: 176px; max-width: 190px; width: 186px; }
+  .metals-table .metal-cell { flex-wrap: nowrap !important; align-items: flex-start; gap: 8px; }
+  .metals-table .metal-info { flex: 1 1 auto; min-width: 0; }
+  .metals-table .metal-name { white-space: normal; overflow: visible; }
+  .metals-table .metal-info > .intraday-line { flex-wrap: wrap; white-space: normal; }
+  .metals-table .metal-info > .intraday-line .intraday-line__label { white-space: normal; }
+  .group-divider-row td { padding: 0 !important; }
+  .group-divider-row__inner {
+    position: sticky; left: 0; width: calc(100vw - 2 * var(--shell-pad) - 2px); max-width: 100%;
+    box-sizing: border-box; padding: 7px 12px; justify-content: flex-start; gap: 8px;
+  }
+  .group-divider-row__inner span:last-child { display: none; }
 }

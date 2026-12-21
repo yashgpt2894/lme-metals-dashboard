@@ -95,14 +95,6 @@
       <button type="button" class="btn-retry" id="retry-fetch-btn">Retry Load</button>
     </section>
 
-    <!-- Executive KPI Summary Band -->
-    <section class="kpi-band" id="kpi-band" aria-label="Executive Market Summary">
-      <div class="kpi-card kpi-card--skeleton"><div class="skel-line skel-sm"></div><div class="skel-line skel-lg"></div><div class="skel-line skel-md"></div></div>
-      <div class="kpi-card kpi-card--skeleton"><div class="skel-line skel-sm"></div><div class="skel-line skel-lg"></div><div class="skel-line skel-md"></div></div>
-      <div class="kpi-card kpi-card--skeleton"><div class="skel-line skel-sm"></div><div class="skel-line skel-lg"></div><div class="skel-line skel-md"></div></div>
-      <div class="kpi-card kpi-card--skeleton"><div class="skel-line skel-sm"></div><div class="skel-line skel-lg"></div><div class="skel-line skel-md"></div></div>
-    </section>
-
     <!-- Filter, Search & Unit Conversion Controls -->
     <section class="controls-bar" aria-label="Market table filters and pricing unit controls">
       <div class="group-tabs" id="group-tabs" role="tablist" aria-label="Filter by metal group">
@@ -144,77 +136,84 @@
       </div>
     </section>
 
-    <!-- Primary Split Workspace -->
-    <div class="workspace">
-      <!-- Market Table Column -->
-      <section class="panel panel--table" id="market-table-section" aria-labelledby="table-section-title">
-        <div class="panel__bar">
-          <div class="panel__heading">
-            <h2 class="panel__title" id="table-section-title">Contract Settlements &amp; Curves</h2>
-            <p class="panel__meta" id="table-status">Loading verified contracts&hellip;</p>
-          </div>
-          <div class="panel__bar-actions">
-            <button type="button" class="btn-link" id="reset-sort-btn" hidden>Reset sort</button>
-          </div>
+    <!-- Market Table (top of page) -->
+    <section class="panel panel--table" id="market-table-section" aria-labelledby="table-section-title">
+      <div class="panel__bar">
+        <div class="panel__heading">
+          <h2 class="panel__title" id="table-section-title">Contract Settlements &amp; Curves</h2>
+          <p class="panel__meta" id="table-status">Loading verified contracts&hellip;</p>
         </div>
+        <div class="panel__bar-actions">
+          <button type="button" class="btn-link" id="reset-sort-btn" hidden>Reset sort</button>
+        </div>
+      </div>
 
-        <div class="table-scroll" id="table-scroll" role="region" aria-label="Scrollable LME contract prices table" tabindex="0">
-          <table class="metals-table" id="metals-table">
-            <thead id="metals-thead">
-              <tr>
-                <th scope="col" class="col-metal is-sticky-col" aria-sort="none">
-                  <button type="button" class="sort-btn" data-sort="name">Metal <span class="sort-ind" aria-hidden="true"></span></button>
-                </th>
-                <th scope="col" class="col-num" aria-sort="none">
-                  <button type="button" class="sort-btn sort-btn--num" data-sort="cash">Cash / Front <span class="sort-ind" aria-hidden="true"></span></button>
-                </th>
-                <th scope="col" class="col-num" aria-sort="none">
-                  <button type="button" class="sort-btn sort-btn--num" data-sort="threeMonth">3-Month <span class="sort-ind" aria-hidden="true"></span></button>
-                </th>
-                <th scope="col" class="col-num" aria-sort="none">
-                  <button type="button" class="sort-btn sort-btn--num" data-sort="changePct">1D Chg <span class="sort-ind" aria-hidden="true"></span></button>
-                </th>
-                <th scope="col" class="col-spread" aria-sort="none">
-                  <button type="button" class="sort-btn sort-btn--num" data-sort="spread">Cash&ndash;3M <span class="sort-ind" aria-hidden="true"></span></button>
-                </th>
-                <th scope="col" class="col-num col-stock" aria-sort="none">
-                  <button type="button" class="sort-btn sort-btn--num" data-sort="stock">Stock (t) <span class="sort-ind" aria-hidden="true"></span></button>
-                </th>
-                <th scope="col" class="col-spark">Trend / Curve</th>
-                <th scope="col" class="col-src"><span class="sr-only">Source</span>Src</th>
-              </tr>
-            </thead>
-            <tbody id="metals-tbody">
-              <tr class="skeleton-row"><td colspan="8"><div class="skel-line"></div></td></tr>
-              <tr class="skeleton-row"><td colspan="8"><div class="skel-line"></div></td></tr>
-              <tr class="skeleton-row"><td colspan="8"><div class="skel-line"></div></td></tr>
-              <tr class="skeleton-row"><td colspan="8"><div class="skel-line"></div></td></tr>
-              <tr class="skeleton-row"><td colspan="8"><div class="skel-line"></div></td></tr>
-            </tbody>
-          </table>
-        </div>
+      <div class="table-scroll" id="table-scroll" role="region" aria-label="Scrollable LME contract prices table" tabindex="0">
+        <table class="metals-table" id="metals-table">
+          <thead id="metals-thead">
+            <tr>
+              <th scope="col" class="col-metal is-sticky-col" aria-sort="none">
+                <button type="button" class="sort-btn" data-sort="name">Metal <span class="sort-ind" aria-hidden="true"></span></button>
+              </th>
+              <th scope="col" class="col-num" aria-sort="none">
+                <button type="button" class="sort-btn sort-btn--num" data-sort="cash">Cash / Front <span class="sort-ind" aria-hidden="true"></span></button>
+              </th>
+              <th scope="col" class="col-num" aria-sort="none">
+                <button type="button" class="sort-btn sort-btn--num" data-sort="threeMonth">3-Month <span class="sort-ind" aria-hidden="true"></span></button>
+              </th>
+              <th scope="col" class="col-num" aria-sort="none">
+                <button type="button" class="sort-btn sort-btn--num" data-sort="changePct">1D Chg <span class="sort-ind" aria-hidden="true"></span></button>
+              </th>
+              <th scope="col" class="col-spread" aria-sort="none">
+                <button type="button" class="sort-btn sort-btn--num" data-sort="spread">Cash&ndash;3M <span class="sort-ind" aria-hidden="true"></span></button>
+              </th>
+              <th scope="col" class="col-num col-stock" aria-sort="none">
+                <button type="button" class="sort-btn sort-btn--num" data-sort="stock">Stock (t) <span class="sort-ind" aria-hidden="true"></span></button>
+              </th>
+              <th scope="col" class="col-spark">Trend / Curve</th>
+              <th scope="col" class="col-src"><span class="sr-only">Source</span>Src</th>
+            </tr>
+          </thead>
+          <tbody id="metals-tbody">
+            <tr class="skeleton-row"><td colspan="8"><div class="skel-line"></div></td></tr>
+            <tr class="skeleton-row"><td colspan="8"><div class="skel-line"></div></td></tr>
+            <tr class="skeleton-row"><td colspan="8"><div class="skel-line"></div></td></tr>
+            <tr class="skeleton-row"><td colspan="8"><div class="skel-line"></div></td></tr>
+            <tr class="skeleton-row"><td colspan="8"><div class="skel-line"></div></td></tr>
+          </tbody>
+        </table>
+      </div>
 
-        <div class="empty-state" id="empty-filter-state" hidden>
-          <p class="empty-state__title">No contracts match your current filter.</p>
-          <button type="button" class="btn-link" id="clear-filters-btn">Clear search &amp; show all contracts</button>
-        </div>
+      <div class="empty-state" id="empty-filter-state" hidden>
+        <p class="empty-state__title">No contracts match your current filter.</p>
+        <button type="button" class="btn-link" id="clear-filters-btn">Clear search &amp; show all contracts</button>
+      </div>
 
-        <div class="table-footnote" id="table-footnote">
-          <span id="unit-footnote">Metric tonne basis (<span class="mono">USD/t</span>). Select any row to inspect daily history, warehouse stocks, or forward curve.</span>
-          <span class="table-footnote__hint"><span class="hint-desktop">Click row for detail</span><span class="hint-mobile">Tap a metal for details</span></span>
-        </div>
-      </section>
+      <div class="table-footnote" id="table-footnote">
+        <span id="unit-footnote">Metric tonne basis (<span class="mono">USD/t</span>). Select any row to inspect daily history, warehouse stocks, or forward curve.</span>
+        <span class="table-footnote__hint"><span class="hint-desktop">Click row for detail</span><span class="hint-mobile">Swipe table &rarr; &middot; Tap a metal for details</span></span>
+      </div>
+    </section>
 
-      <!-- Interactive Detail & Chart Panel -->
-      <aside class="panel panel--detail" id="detail-panel" aria-label="Selected contract chart and specifications">
-        <div class="detail-skeleton">
-          <div class="skel-line skel-sm"></div>
-          <div class="skel-line skel-lg"></div>
-          <div class="skel-box"></div>
-          <div class="skel-line"></div>
-          <div class="skel-line skel-md"></div>
-        </div>
-      </aside>
+    <!-- Executive KPI Summary Band -->
+    <section class="kpi-band" id="kpi-band" aria-label="Executive Market Summary">
+      <div class="kpi-card kpi-card--skeleton"><div class="skel-line skel-sm"></div><div class="skel-line skel-lg"></div><div class="skel-line skel-md"></div></div>
+      <div class="kpi-card kpi-card--skeleton"><div class="skel-line skel-sm"></div><div class="skel-line skel-lg"></div><div class="skel-line skel-md"></div></div>
+      <div class="kpi-card kpi-card--skeleton"><div class="skel-line skel-sm"></div><div class="skel-line skel-lg"></div><div class="skel-line skel-md"></div></div>
+      <div class="kpi-card kpi-card--skeleton"><div class="skel-line skel-sm"></div><div class="skel-line skel-lg"></div><div class="skel-line skel-md"></div></div>
+    </section>
+
+    <div class="workspace workspace--detail">
+    <!-- Interactive Detail & Chart Panel (below the table) -->
+    <aside class="panel panel--detail" id="detail-panel" aria-label="Selected contract chart and specifications">
+      <div class="detail-skeleton">
+        <div class="skel-line skel-sm"></div>
+        <div class="skel-line skel-lg"></div>
+        <div class="skel-box"></div>
+        <div class="skel-line"></div>
+        <div class="skel-line skel-md"></div>
+      </div>
+    </aside>
     </div>
   </main>
 
