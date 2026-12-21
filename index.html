@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LME Metals Desk — Non-Ferrous &amp; Ferrous Market Intelligence</title>
+  <meta name="description" content="Institutional London Metal Exchange (LME) pricing dashboard tracking official non-ferrous settlements, warehouse stocks, cash–3M spreads, and ferrous forward curves.">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('lme-desk-theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#market-table-section">Skip to market prices table</a>
+
+  <!-- Top G4 FX & Market Metadata Strip -->
+  <div class="market-strip" role="region" aria-label="FX reference rates and settlement timestamps">
+    <div class="shell market-strip__inner">
+      <div class="fx-strip" id="fx-strip" aria-label="G4 Foreign Exchange Rates">
+        <span class="fx-strip__label">G4 FX</span>
+        <span class="fx-skeleton">Loading reference FX&hellip;</span>
+      </div>
+      <div class="meta-strip">
+        <span class="meta-item">
+          <span class="meta-item__label">Official Date</span>
+          <span class="meta-item__val mono" id="meta-trade-date">&mdash;</span>
+        </span>
+        <span class="meta-sep" aria-hidden="true"></span>
+        <span class="meta-item">
+          <span class="meta-item__label">Updated</span>
+          <span class="meta-item__val mono" id="meta-fetched-ist">&mdash;</span>
+        </span>
+        <span class="meta-sep meta-sep--utc" aria-hidden="true"></span>
+        <span class="meta-item meta-item--utc">
+          <span class="meta-item__val mono" id="meta-fetched-utc">&mdash;</span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Broadsheet Masthead -->
+  <header class="masthead">
+    <div class="shell masthead__inner">
+      <div class="masthead__brand">
+        <p class="masthead__kicker">London Metal Exchange &middot; Market Intelligence</p>
+        <h1 class="masthead__title">LME Metals Desk</h1>
+        <p class="masthead__subtitle">Official non-ferrous settlements, cash&ndash;3M spreads, warehouse stocks &amp; cash-settled ferrous forward curves.</p>
+      </div>
+      <div class="masthead__actions">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false" aria-label="Switch to dark terminal theme">
+          <svg class="theme-toggle__icon theme-toggle__icon--sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="theme-toggle__icon theme-toggle__icon--moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span class="theme-toggle__label" id="theme-toggle-label">Desk Dark</span>
+        </button>
+      </div>
+    </div>
+    <div class="shell" aria-hidden="true"><div class="masthead__rule"></div></div>
+  </header>
+
+  <main class="shell main-content" id="main-content">
+    <div id="live-region" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- Error Banner (hidden unless fetch fails) -->
+    <section class="error-banner" id="app-error" role="alert" hidden>
+      <div class="error-banner__body">
+        <h2 class="error-banner__title">Unable to load LME market dataset</h2>
+        <p class="error-banner__text" id="app-error-message">The dashboard could not fetch <code>./data/lme-prices.json</code>. Serve these files over HTTP rather than opening directly from disk, then retry.</p>
+      </div>
+      <button type="button" class="btn-retry" id="retry-fetch-btn">Retry Load</button>
+    </section>
+
+    <!-- Executive KPI Summary Band -->
+    <section class="kpi-band" id="kpi-band" aria-label="Executive Market Summary">
+      <div class="kpi-card kpi-card--skeleton"><div class="skel-line skel-sm"></div><div class="skel-line skel-lg"></div><div class="skel-line skel-md"></div></div>
+      <div class="kpi-card kpi-card--skeleton"><div class="skel-line skel-sm"></div><div class="skel-line skel-lg"></div><div class="skel-line skel-md"></div></div>
+      <div class="kpi-card kpi-card--skeleton"><div class="skel-line skel-sm"></div><div class="skel-line skel-lg"></div><div class="skel-line skel-md"></div></div>
+      <div class="kpi-card kpi-card--skeleton"><div class="skel-line skel-sm"></div><div class="skel-line skel-lg"></div><div class="skel-line skel-md"></div></div>
+    </section>
+
+    <!-- Filter, Search & Unit Conversion Controls -->
+    <section class="controls-bar" aria-label="Market table filters and pricing unit controls">
+      <div class="group-tabs" id="group-tabs" role="tablist" aria-label="Filter by metal group">
+        <button type="button" role="tab" class="group-tab is-active" data-group="all" aria-selected="true">
+          All Metals <span class="tab-count mono" id="count-all">&ndash;</span>
+        </button>
+        <button type="button" role="tab" class="group-tab" data-group="non-ferrous" aria-selected="false">
+          Non-Ferrous <span class="tab-count mono" id="count-non-ferrous">&ndash;</span>
+        </button>
+        <button type="button" role="tab" class="group-tab" data-group="ferrous" aria-selected="false">
+          Ferrous <span class="tab-count mono" id="count-ferrous">&ndash;</span>
+        </button>
+      </div>
+
+      <div class="controls-right">
+        <div class="search-field">
+          <svg class="search-field__icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="search" id="search-input" class="search-field__input" placeholder="Search metal, code, subgroup&hellip;" aria-label="Filter contracts by name, symbol, LME code, or subgroup" autocomplete="off">
+          <button type="button" class="search-field__clear" id="search-clear" aria-label="Clear search" hidden>&times;</button>
+          <kbd class="search-field__kbd" aria-hidden="true">/</kbd>
+        </div>
+
+        <div class="unit-toggle" id="unit-toggle" role="group" aria-label="Weight pricing unit">
+          <button type="button" class="unit-btn is-active" data-unit="t" aria-pressed="true" title="Metric tonne (Steel HRC N. America remains quoted per short ton)">USD/t</button>
+          <button type="button" class="unit-btn" data-unit="lb" aria-pressed="false" title="Convert to US dollars per pound (2,204.62262 lb/t; 2,000 lb/st)">USD/lb</button>
+          <button type="button" class="unit-btn" data-unit="kg" aria-pressed="false" title="Convert to US dollars per kilogram (1,000 kg/t; 907.18474 kg/st)">USD/kg</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Primary Split Workspace -->
+    <div class="workspace">
+      <!-- Market Table Column -->
+      <section class="panel panel--table" id="market-table-section" aria-labelledby="table-section-title">
+        <div class="panel__bar">
+          <div class="panel__heading">
+            <h2 class="panel__title" id="table-section-title">Contract Settlements &amp; Curves</h2>
+            <p class="panel__meta" id="table-status">Loading verified contracts&hellip;</p>
+          </div>
+          <div class="panel__bar-actions">
+            <button type="button" class="btn-link" id="reset-sort-btn" hidden>Reset sort</button>
+          </div>
+        </div>
+
+        <div class="table-scroll" id="table-scroll" role="region" aria-label="Scrollable LME contract prices table" tabindex="0">
+          <table class="metals-table" id="metals-table">
+            <thead id="metals-thead">
+              <tr>
+                <th scope="col" class="col-metal is-sticky-col" aria-sort="none">
+                  <button type="button" class="sort-btn" data-sort="name">Metal <span class="sort-ind" aria-hidden="true"></span></button>
+                </th>
+                <th scope="col" class="col-num" aria-sort="none">
+                  <button type="button" class="sort-btn sort-btn--num" data-sort="cash">Cash / Front <span class="sort-ind" aria-hidden="true"></span></button>
+                </th>
+                <th scope="col" class="col-num" aria-sort="none">
+                  <button type="button" class="sort-btn sort-btn--num" data-sort="threeMonth">3-Month <span class="sort-ind" aria-hidden="true"></span></button>
+                </th>
+                <th scope="col" class="col-num" aria-sort="none">
+                  <button type="button" class="sort-btn sort-btn--num" data-sort="changePct">1D Chg <span class="sort-ind" aria-hidden="true"></span></button>
+                </th>
+                <th scope="col" class="col-spread" aria-sort="none">
+                  <button type="button" class="sort-btn sort-btn--num" data-sort="spread">Cash&ndash;3M <span class="sort-ind" aria-hidden="true"></span></button>
+                </th>
+                <th scope="col" class="col-num col-stock" aria-sort="none">
+                  <button type="button" class="sort-btn sort-btn--num" data-sort="stock">Stock (t) <span class="sort-ind" aria-hidden="true"></span></button>
+                </th>
+                <th scope="col" class="col-spark">Trend / Curve</th>
+                <th scope="col" class="col-src"><span class="sr-only">Source</span>Src</th>
+              </tr>
+            </thead>
+            <tbody id="metals-tbody">
+              <tr class="skeleton-row"><td colspan="8"><div class="skel-line"></div></td></tr>
+              <tr class="skeleton-row"><td colspan="8"><div class="skel-line"></div></td></tr>
+              <tr class="skeleton-row"><td colspan="8"><div class="skel-line"></div></td></tr>
+              <tr class="skeleton-row"><td colspan="8"><div class="skel-line"></div></td></tr>
+              <tr class="skeleton-row"><td colspan="8"><div class="skel-line"></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="empty-state" id="empty-filter-state" hidden>
+          <p class="empty-state__title">No contracts match your current filter.</p>
+          <button type="button" class="btn-link" id="clear-filters-btn">Clear search &amp; show all contracts</button>
+        </div>
+
+        <div class="table-footnote" id="table-footnote">
+          <span id="unit-footnote">Metric tonne basis (<span class="mono">USD/t</span>). Select any row to inspect daily history, warehouse stocks, or forward curve.</span>
+          <span class="table-footnote__hint">Click row for detail &middot; Scroll horizontally on small screens</span>
+        </div>
+      </section>
+
+      <!-- Interactive Detail & Chart Panel -->
+      <aside class="panel panel--detail" id="detail-panel" aria-label="Selected contract chart and specifications">
+        <div class="detail-skeleton">
+          <div class="skel-line skel-sm"></div>
+          <div class="skel-line skel-lg"></div>
+          <div class="skel-box"></div>
+          <div class="skel-line"></div>
+          <div class="skel-line skel-md"></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Provenance & Methodology Footer -->
+  <footer class="site-footer">
+    <div class="shell">
+      <div class="site-footer__rule" aria-hidden="true"></div>
+      <div class="site-footer__top">
+        <div class="site-footer__intro">
+          <h2 class="site-footer__heading">Data Provenance &amp; Methodology</h2>
+          <p class="site-footer__note">All figures are loaded directly from verified public LME settlement and cash-settled futures feeds in <code>./data/lme-prices.json</code>. Zero synthetic prices, interpolated histories, or estimated warehouse stocks are generated. Weight conversions use exact factors: 1 metric tonne = <span class="mono">2,204.62262 lb</span> (<span class="mono">1,000 kg</span>); 1 short ton = <span class="mono">2,000 lb</span> (<span class="mono">907.18474 kg</span>).</p>
+        </div>
+        <div class="site-footer__refresh">
+          <p class="site-footer__refresh-title">Automated Refresh</p>
+          <p class="site-footer__refresh-copy">Snapshot updates automatically on weekdays following London official ring settlements and US/Asia close.</p>
+          <p class="site-footer__refresh-ts mono" id="footer-updated">&mdash;</p>
+        </div>
+      </div>
+
+      <div class="sources-grid" id="footer-sources" aria-label="Verified market data sources"></div>
+
+      <div class="site-footer__bottom">
+        <span>LME Metals Desk &middot; Institutional Reference Monitor</span>
+        <span>Informational reference only &middot; Not investment or execution advice</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+name: Refresh LME Metals Data
+
+on:
+  schedule:
+    # Weekdays at 07:30 UTC (13:00 IST) and 17:30 UTC (23:00 IST) after LME official settlements
+    - cron: '30 7,17 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh-data:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fetch latest verified LME prices
+        run: python3 scripts/fetch_lme_data.py
+
+      - name: Commit and push updated data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet data/lme-prices.json; then
+            git add data/lme-prices.json
+            git commit -m "chore(data): refresh verified LME prices"
+            git push
+          else
+            echo "No changes to LME price data."
+          fi

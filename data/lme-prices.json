@@ -1,0 +1,5873 @@
+{
+  "schemaVersion": "1.0",
+  "fetchedAtUtc": "2026-12-21T18:59:56Z",
+  "fetchedAtIst": "2026-12-22 00:29 IST",
+  "latestOfficialTradeDate": "2026-12-18",
+  "counts": {
+    "total": 17,
+    "nonFerrous": 10,
+    "ferrous": 7,
+    "withDailyHistory": 6,
+    "withForwardCurve": 8
+  },
+  "fx": {
+    "EURUSD": {
+      "bid": 1.0664,
+      "ask": 1.0665,
+      "last": 1.0664,
+      "changePct": -0.61
+    },
+    "GBPUSD": {
+      "bid": 1.2763,
+      "ask": 1.2764,
+      "last": 1.2764,
+      "changePct": -0.21
+    },
+    "USDJPY": {
+      "bid": 161.86,
+      "ask": 161.88,
+      "last": 161.87,
+      "changePct": 0.24
+    },
+    "USDCNY": {
+      "bid": 6.7052,
+      "ask": 6.7067,
+      "last": 6.706,
+      "changePct": -0.09
+    }
+  },
+  "sources": [
+    {
+      "name": "Westmetall (LME Official Settlements & Warehouse Stocks)",
+      "url": "https://www.westmetall.com/en/markdaten.php",
+      "covers": "Copper, Aluminium, Zinc, Nickel, Lead, Tin (Cash, 3M, Warehouse Stock & 120-day daily history)"
+    },
+    {
+      "name": "Metalmetre (LME Official Settlements & FX)",
+      "url": "https://metalmetre.com/",
+      "covers": "Aluminium Alloy, NASAAC, Cobalt (Official Cash & 3M Settlement) and G4 FX"
+    },
+    {
+      "name": "TradingView LME Futures",
+      "url": "https://www.tradingview.com/markets/futures/quotes-metals/",
+      "covers": "LME Lithium Hydroxide CIF and all 7 LME Ferrous cash-settled futures & forward curves"
+    }
+  ],
+  "metals": [
+    {
+      "id": "copper",
+      "symbol": "Cu",
+      "lmeCode": "CA",
+      "name": "Copper",
+      "group": "non-ferrous",
+      "subgroup": "Base Metal",
+      "unit": "USD/t",
+      "unitShort": "$/t",
+      "convertibleWeight": true,
+      "tradeDate": "2026-12-18",
+      "priceType": "Official LME Cash & 3-Month Settlement",
+      "cash": 11866.0,
+      "threeMonth": 11920.0,
+      "change": -26.5,
+      "changePct": -0.22,
+      "threeMonthChange": -42.0,
+      "threeMonthChangePct": -0.35,
+      "change30dPct": -5.6,
+      "change90dPct": -19.81,
+      "spread": 54.0,
+      "structure": "Contango",
+      "stock": 345150,
+      "stockChange": 4200,
+      "historyAvailable": true,
+      "history": [
+        {
+          "date": "2026-07-03",
+          "cash": 13298.5,
+          "threeMonth": 13345.0,
+          "stock": 318900
+        },
+        {
+          "date": "2026-07-06",
+          "cash": 13310.0,
+          "threeMonth": 13370.0,
+          "stock": 314950
+        },
+        {
+          "date": "2026-07-07",
+          "cash": 13309.0,
+          "threeMonth": 13360.5,
+          "stock": 312575
+        },
+        {
+          "date": "2026-07-08",
+          "cash": 13090.0,
+          "threeMonth": 13169.0,
+          "stock": 310650
+        },
+        {
+          "date": "2026-07-09",
+          "cash": 13356.5,
+          "threeMonth": 13411.0,
+          "stock": 307750
+        },
+        {
+          "date": "2026-07-10",
+          "cash": 13408.5,
+          "threeMonth": 13454.0,
+          "stock": 306500
+        },
+        {
+          "date": "2026-07-13",
+          "cash": 13460.5,
+          "threeMonth": 13503.0,
+          "stock": 305200
+        },
+        {
+          "date": "2026-07-14",
+          "cash": 13541.0,
+          "threeMonth": 13592.0,
+          "stock": 303525
+        },
+        {
+          "date": "2026-07-15",
+          "cash": 13537.0,
+          "threeMonth": 13585.0,
+          "stock": 302275
+        },
+        {
+          "date": "2026-07-16",
+          "cash": 13565.0,
+          "threeMonth": 13606.0,
+          "stock": 300600
+        },
+        {
+          "date": "2026-07-17",
+          "cash": 13373.5,
+          "threeMonth": 13415.0,
+          "stock": 296625
+        },
+        {
+          "date": "2026-07-20",
+          "cash": 13629.0,
+          "threeMonth": 13616.0,
+          "stock": 295275
+        },
+        {
+          "date": "2026-07-21",
+          "cash": 13856.0,
+          "threeMonth": 13836.0,
+          "stock": 290925
+        },
+        {
+          "date": "2026-07-22",
+          "cash": 13895.0,
+          "threeMonth": 13876.0,
+          "stock": 284175
+        },
+        {
+          "date": "2026-07-23",
+          "cash": 13745.0,
+          "threeMonth": 13741.0,
+          "stock": 281425
+        },
+        {
+          "date": "2026-07-24",
+          "cash": 13617.0,
+          "threeMonth": 13617.0,
+          "stock": 276775
+        },
+        {
+          "date": "2026-07-27",
+          "cash": 13810.0,
+          "threeMonth": 13771.0,
+          "stock": 272975
+        },
+        {
+          "date": "2026-07-28",
+          "cash": 13643.5,
+          "threeMonth": 13606.0,
+          "stock": 268775
+        },
+        {
+          "date": "2026-07-29",
+          "cash": 13633.0,
+          "threeMonth": 13608.0,
+          "stock": 262300
+        },
+        {
+          "date": "2026-07-30",
+          "cash": 13795.0,
+          "threeMonth": 13770.0,
+          "stock": 255400
+        },
+        {
+          "date": "2026-07-31",
+          "cash": 13834.0,
+          "threeMonth": 13800.0,
+          "stock": 249850
+        },
+        {
+          "date": "2026-08-03",
+          "cash": 13945.0,
+          "threeMonth": 13876.0,
+          "stock": 244025
+        },
+        {
+          "date": "2026-08-04",
+          "cash": 14195.0,
+          "threeMonth": 14070.0,
+          "stock": 238350
+        },
+        {
+          "date": "2026-08-05",
+          "cash": 14167.5,
+          "threeMonth": 14055.0,
+          "stock": 231825
+        },
+        {
+          "date": "2026-08-06",
+          "cash": 14455.0,
+          "threeMonth": 14260.0,
+          "stock": 226650
+        },
+        {
+          "date": "2026-08-07",
+          "cash": 14240.0,
+          "threeMonth": 14092.0,
+          "stock": 222975
+        },
+        {
+          "date": "2026-08-10",
+          "cash": 14290.0,
+          "threeMonth": 14152.0,
+          "stock": 218300
+        },
+        {
+          "date": "2026-08-11",
+          "cash": 14424.5,
+          "threeMonth": 14217.0,
+          "stock": 214550
+        },
+        {
+          "date": "2026-08-12",
+          "cash": 14376.0,
+          "threeMonth": 14201.0,
+          "stock": 212125
+        },
+        {
+          "date": "2026-08-13",
+          "cash": 14285.0,
+          "threeMonth": 14082.0,
+          "stock": 207725
+        },
+        {
+          "date": "2026-08-14",
+          "cash": 14545.0,
+          "threeMonth": 14134.0,
+          "stock": 204975
+        },
+        {
+          "date": "2026-08-17",
+          "cash": 14850.0,
+          "threeMonth": 14315.0,
+          "stock": 207825
+        },
+        {
+          "date": "2026-08-18",
+          "cash": 14335.0,
+          "threeMonth": 14080.0,
+          "stock": 223550
+        },
+        {
+          "date": "2026-08-19",
+          "cash": 14180.0,
+          "threeMonth": 13890.0,
+          "stock": 235975
+        },
+        {
+          "date": "2026-08-20",
+          "cash": 14170.0,
+          "threeMonth": 13970.5,
+          "stock": 239925
+        },
+        {
+          "date": "2026-08-21",
+          "cash": 14291.0,
+          "threeMonth": 14235.0,
+          "stock": 238575
+        },
+        {
+          "date": "2026-08-24",
+          "cash": 14344.0,
+          "threeMonth": 14245.0,
+          "stock": 240250
+        },
+        {
+          "date": "2026-08-25",
+          "cash": 14425.0,
+          "threeMonth": 14298.0,
+          "stock": 238725
+        },
+        {
+          "date": "2026-08-26",
+          "cash": 14525.0,
+          "threeMonth": 14336.0,
+          "stock": 237475
+        },
+        {
+          "date": "2026-08-27",
+          "cash": 14490.0,
+          "threeMonth": 14236.0,
+          "stock": 235575
+        },
+        {
+          "date": "2026-08-28",
+          "cash": 14535.0,
+          "threeMonth": 14370.0,
+          "stock": 234275
+        },
+        {
+          "date": "2026-09-01",
+          "cash": 14395.5,
+          "threeMonth": 14215.0,
+          "stock": 233500
+        },
+        {
+          "date": "2026-09-02",
+          "cash": 14355.0,
+          "threeMonth": 14227.0,
+          "stock": 233850
+        },
+        {
+          "date": "2026-09-03",
+          "cash": 14359.0,
+          "threeMonth": 14275.0,
+          "stock": 234650
+        },
+        {
+          "date": "2026-09-04",
+          "cash": 14371.0,
+          "threeMonth": 14365.0,
+          "stock": 234175
+        },
+        {
+          "date": "2026-09-07",
+          "cash": 14540.0,
+          "threeMonth": 14448.0,
+          "stock": 236475
+        },
+        {
+          "date": "2026-09-08",
+          "cash": 14737.0,
+          "threeMonth": 14705.0,
+          "stock": 237725
+        },
+        {
+          "date": "2026-09-09",
+          "cash": 14672.0,
+          "threeMonth": 14632.0,
+          "stock": 235825
+        },
+        {
+          "date": "2026-09-10",
+          "cash": 14390.0,
+          "threeMonth": 14371.0,
+          "stock": 234750
+        },
+        {
+          "date": "2026-09-11",
+          "cash": 14238.5,
+          "threeMonth": 14233.0,
+          "stock": 234475
+        },
+        {
+          "date": "2026-09-14",
+          "cash": 14044.0,
+          "threeMonth": 14065.5,
+          "stock": 242900
+        },
+        {
+          "date": "2026-09-15",
+          "cash": 14045.0,
+          "threeMonth": 14077.0,
+          "stock": 249225
+        },
+        {
+          "date": "2026-09-16",
+          "cash": 14227.0,
+          "threeMonth": 14232.0,
+          "stock": 254150
+        },
+        {
+          "date": "2026-09-17",
+          "cash": 14400.5,
+          "threeMonth": 14409.0,
+          "stock": 255900
+        },
+        {
+          "date": "2026-09-18",
+          "cash": 14529.0,
+          "threeMonth": 14515.0,
+          "stock": 255100
+        },
+        {
+          "date": "2026-09-21",
+          "cash": 14788.0,
+          "threeMonth": 14730.0,
+          "stock": 255875
+        },
+        {
+          "date": "2026-09-22",
+          "cash": 14797.0,
+          "threeMonth": 14760.0,
+          "stock": 254250
+        },
+        {
+          "date": "2026-09-23",
+          "cash": 14735.0,
+          "threeMonth": 14658.0,
+          "stock": 252500
+        },
+        {
+          "date": "2026-09-24",
+          "cash": 14765.0,
+          "threeMonth": 14640.0,
+          "stock": 251175
+        },
+        {
+          "date": "2026-09-25",
+          "cash": 14740.0,
+          "threeMonth": 14647.0,
+          "stock": 251500
+        },
+        {
+          "date": "2026-09-28",
+          "cash": 14544.5,
+          "threeMonth": 14455.0,
+          "stock": 251350
+        },
+        {
+          "date": "2026-09-29",
+          "cash": 14474.5,
+          "threeMonth": 14448.0,
+          "stock": 250475
+        },
+        {
+          "date": "2026-09-30",
+          "cash": 14487.0,
+          "threeMonth": 14455.0,
+          "stock": 249400
+        },
+        {
+          "date": "2026-10-01",
+          "cash": 14335.0,
+          "threeMonth": 14290.0,
+          "stock": 248075
+        },
+        {
+          "date": "2026-10-02",
+          "cash": 14355.0,
+          "threeMonth": 14320.0,
+          "stock": 248650
+        },
+        {
+          "date": "2026-10-05",
+          "cash": 14430.0,
+          "threeMonth": 14366.0,
+          "stock": 244900
+        },
+        {
+          "date": "2026-10-06",
+          "cash": 14505.0,
+          "threeMonth": 14434.0,
+          "stock": 242975
+        },
+        {
+          "date": "2026-10-07",
+          "cash": 14510.0,
+          "threeMonth": 14422.0,
+          "stock": 239875
+        },
+        {
+          "date": "2026-10-08",
+          "cash": 14526.0,
+          "threeMonth": 14417.0,
+          "stock": 235225
+        },
+        {
+          "date": "2026-10-09",
+          "cash": 14689.0,
+          "threeMonth": 14570.0,
+          "stock": 233025
+        },
+        {
+          "date": "2026-10-12",
+          "cash": 14822.0,
+          "threeMonth": 14657.5,
+          "stock": 231275
+        },
+        {
+          "date": "2026-10-13",
+          "cash": 14741.0,
+          "threeMonth": 14625.5,
+          "stock": 229650
+        },
+        {
+          "date": "2026-10-14",
+          "cash": 14751.0,
+          "threeMonth": 14635.0,
+          "stock": 228000
+        },
+        {
+          "date": "2026-10-15",
+          "cash": 14539.0,
+          "threeMonth": 14362.0,
+          "stock": 226600
+        },
+        {
+          "date": "2026-10-16",
+          "cash": 14595.0,
+          "threeMonth": 14485.0,
+          "stock": 225425
+        },
+        {
+          "date": "2026-10-19",
+          "cash": 14496.0,
+          "threeMonth": 14378.0,
+          "stock": 232175
+        },
+        {
+          "date": "2026-10-20",
+          "cash": 14540.0,
+          "threeMonth": 14357.0,
+          "stock": 233800
+        },
+        {
+          "date": "2026-10-21",
+          "cash": 14441.0,
+          "threeMonth": 14315.0,
+          "stock": 245275
+        },
+        {
+          "date": "2026-10-22",
+          "cash": 14215.0,
+          "threeMonth": 14096.0,
+          "stock": 272950
+        },
+        {
+          "date": "2026-10-23",
+          "cash": 14415.0,
+          "threeMonth": 14270.0,
+          "stock": 273750
+        },
+        {
+          "date": "2026-10-26",
+          "cash": 14500.0,
+          "threeMonth": 14332.0,
+          "stock": 272975
+        },
+        {
+          "date": "2026-10-27",
+          "cash": 14625.0,
+          "threeMonth": 14435.0,
+          "stock": 272725
+        },
+        {
+          "date": "2026-10-28",
+          "cash": 14675.5,
+          "threeMonth": 14484.0,
+          "stock": 271450
+        },
+        {
+          "date": "2026-10-29",
+          "cash": 14560.0,
+          "threeMonth": 14350.0,
+          "stock": 272200
+        },
+        {
+          "date": "2026-10-30",
+          "cash": 14449.0,
+          "threeMonth": 14250.0,
+          "stock": 274000
+        },
+        {
+          "date": "2026-11-02",
+          "cash": 14380.0,
+          "threeMonth": 14242.0,
+          "stock": 293775
+        },
+        {
+          "date": "2026-11-03",
+          "cash": 14110.5,
+          "threeMonth": 14001.0,
+          "stock": 309650
+        },
+        {
+          "date": "2026-11-04",
+          "cash": 14201.0,
+          "threeMonth": 14095.0,
+          "stock": 312250
+        },
+        {
+          "date": "2026-11-05",
+          "cash": 14110.0,
+          "threeMonth": 14030.0,
+          "stock": 318675
+        },
+        {
+          "date": "2026-11-06",
+          "cash": 13955.0,
+          "threeMonth": 13780.0,
+          "stock": 316675
+        },
+        {
+          "date": "2026-11-09",
+          "cash": 14030.0,
+          "threeMonth": 13855.0,
+          "stock": 317400
+        },
+        {
+          "date": "2026-11-10",
+          "cash": 13992.0,
+          "threeMonth": 13830.0,
+          "stock": 316625
+        },
+        {
+          "date": "2026-11-11",
+          "cash": 13875.5,
+          "threeMonth": 13795.0,
+          "stock": 319675
+        },
+        {
+          "date": "2026-11-12",
+          "cash": 13712.0,
+          "threeMonth": 13655.0,
+          "stock": 328600
+        },
+        {
+          "date": "2026-11-13",
+          "cash": 13610.0,
+          "threeMonth": 13545.0,
+          "stock": 329100
+        },
+        {
+          "date": "2026-11-16",
+          "cash": 13375.0,
+          "threeMonth": 13305.0,
+          "stock": 327475
+        },
+        {
+          "date": "2026-11-17",
+          "cash": 13225.5,
+          "threeMonth": 13211.0,
+          "stock": 327600
+        },
+        {
+          "date": "2026-11-18",
+          "cash": 12750.0,
+          "threeMonth": 12773.5,
+          "stock": 327400
+        },
+        {
+          "date": "2026-11-19",
+          "cash": 12570.0,
+          "threeMonth": 12555.0,
+          "stock": 327525
+        },
+        {
+          "date": "2026-11-20",
+          "cash": 12230.5,
+          "threeMonth": 12237.0,
+          "stock": 332025
+        },
+        {
+          "date": "2026-11-23",
+          "cash": 12165.0,
+          "threeMonth": 12170.0,
+          "stock": 330975
+        },
+        {
+          "date": "2026-11-24",
+          "cash": 12035.0,
+          "threeMonth": 12055.0,
+          "stock": 337825
+        },
+        {
+          "date": "2026-11-25",
+          "cash": 11703.0,
+          "threeMonth": 11758.0,
+          "stock": 336750
+        },
+        {
+          "date": "2026-11-26",
+          "cash": 11965.0,
+          "threeMonth": 11960.0,
+          "stock": 337925
+        },
+        {
+          "date": "2026-11-27",
+          "cash": 12311.5,
+          "threeMonth": 12330.0,
+          "stock": 338325
+        },
+        {
+          "date": "2026-11-30",
+          "cash": 12177.0,
+          "threeMonth": 12173.0,
+          "stock": 346175
+        },
+        {
+          "date": "2026-12-01",
+          "cash": 12292.0,
+          "threeMonth": 12310.0,
+          "stock": 352275
+        },
+        {
+          "date": "2026-12-02",
+          "cash": 12296.5,
+          "threeMonth": 12330.0,
+          "stock": 352375
+        },
+        {
+          "date": "2026-12-03",
+          "cash": 12276.5,
+          "threeMonth": 12322.0,
+          "stock": 347525
+        },
+        {
+          "date": "2026-12-04",
+          "cash": 12106.5,
+          "threeMonth": 12175.0,
+          "stock": 343825
+        },
+        {
+          "date": "2026-12-07",
+          "cash": 12075.5,
+          "threeMonth": 12145.0,
+          "stock": 340650
+        },
+        {
+          "date": "2026-12-08",
+          "cash": 12095.5,
+          "threeMonth": 12160.0,
+          "stock": 338925
+        },
+        {
+          "date": "2026-12-09",
+          "cash": 12195.0,
+          "threeMonth": 12265.0,
+          "stock": 336525
+        },
+        {
+          "date": "2026-12-10",
+          "cash": 12270.0,
+          "threeMonth": 12291.0,
+          "stock": 331075
+        },
+        {
+          "date": "2026-12-11",
+          "cash": 12007.0,
+          "threeMonth": 12055.5,
+          "stock": 332850
+        },
+        {
+          "date": "2026-12-14",
+          "cash": 11696.0,
+          "threeMonth": 11758.0,
+          "stock": 334325
+        },
+        {
+          "date": "2026-12-15",
+          "cash": 11510.5,
+          "threeMonth": 11580.0,
+          "stock": 338250
+        },
+        {
+          "date": "2026-12-16",
+          "cash": 11637.0,
+          "threeMonth": 11700.0,
+          "stock": 341700
+        },
+        {
+          "date": "2026-12-17",
+          "cash": 11892.5,
+          "threeMonth": 11962.0,
+          "stock": 340950
+        },
+        {
+          "date": "2026-12-18",
+          "cash": 11866.0,
+          "threeMonth": 11920.0,
+          "stock": 345150
+        }
+      ],
+      "forwardCurve": null,
+      "sourceName": "Westmetall (LME Official)",
+      "sourceUrl": "https://www.westmetall.com/en/markdaten.php?action=table&field=LME_Cu_cash"
+    },
+    {
+      "id": "aluminium",
+      "symbol": "Al",
+      "lmeCode": "AH",
+      "name": "Aluminium",
+      "group": "non-ferrous",
+      "subgroup": "Base Metal",
+      "unit": "USD/t",
+      "unitShort": "$/t",
+      "convertibleWeight": true,
+      "tradeDate": "2026-12-18",
+      "priceType": "Official LME Cash & 3-Month Settlement",
+      "cash": 2925.0,
+      "threeMonth": 2713.0,
+      "change": 52.5,
+      "changePct": 1.83,
+      "threeMonthChange": 7.0,
+      "threeMonthChangePct": 0.26,
+      "change30dPct": -5.8,
+      "change90dPct": -9.78,
+      "spread": -212.0,
+      "structure": "Backwardation",
+      "stock": 218350,
+      "stockChange": 325,
+      "historyAvailable": true,
+      "history": [
+        {
+          "date": "2026-07-03",
+          "cash": 3080.0,
+          "threeMonth": 3087.0,
+          "stock": 298775
+        },
+        {
+          "date": "2026-07-06",
+          "cash": 3105.0,
+          "threeMonth": 3113.0,
+          "stock": 295550
+        },
+        {
+          "date": "2026-07-07",
+          "cash": 3119.0,
+          "threeMonth": 3127.5,
+          "stock": 292425
+        },
+        {
+          "date": "2026-07-08",
+          "cash": 3141.0,
+          "threeMonth": 3147.0,
+          "stock": 290825
+        },
+        {
+          "date": "2026-07-09",
+          "cash": 3164.0,
+          "threeMonth": 3169.0,
+          "stock": 289225
+        },
+        {
+          "date": "2026-07-10",
+          "cash": 3156.0,
+          "threeMonth": 3153.0,
+          "stock": 287725
+        },
+        {
+          "date": "2026-07-13",
+          "cash": 3138.5,
+          "threeMonth": 3147.0,
+          "stock": 286225
+        },
+        {
+          "date": "2026-07-14",
+          "cash": 3171.0,
+          "threeMonth": 3167.5,
+          "stock": 284600
+        },
+        {
+          "date": "2026-07-15",
+          "cash": 3153.5,
+          "threeMonth": 3150.5,
+          "stock": 283100
+        },
+        {
+          "date": "2026-07-16",
+          "cash": 3170.0,
+          "threeMonth": 3166.5,
+          "stock": 281600
+        },
+        {
+          "date": "2026-07-17",
+          "cash": 3154.0,
+          "threeMonth": 3146.5,
+          "stock": 280100
+        },
+        {
+          "date": "2026-07-20",
+          "cash": 3156.0,
+          "threeMonth": 3147.5,
+          "stock": 279775
+        },
+        {
+          "date": "2026-07-21",
+          "cash": 3183.5,
+          "threeMonth": 3170.5,
+          "stock": 278275
+        },
+        {
+          "date": "2026-07-22",
+          "cash": 3205.0,
+          "threeMonth": 3185.0,
+          "stock": 276775
+        },
+        {
+          "date": "2026-07-23",
+          "cash": 3194.0,
+          "threeMonth": 3182.0,
+          "stock": 275175
+        },
+        {
+          "date": "2026-07-24",
+          "cash": 3175.0,
+          "threeMonth": 3160.5,
+          "stock": 272775
+        },
+        {
+          "date": "2026-07-27",
+          "cash": 3192.0,
+          "threeMonth": 3181.0,
+          "stock": 271275
+        },
+        {
+          "date": "2026-07-28",
+          "cash": 3159.5,
+          "threeMonth": 3143.5,
+          "stock": 269300
+        },
+        {
+          "date": "2026-07-29",
+          "cash": 3207.0,
+          "threeMonth": 3177.0,
+          "stock": 267800
+        },
+        {
+          "date": "2026-07-30",
+          "cash": 3231.0,
+          "threeMonth": 3187.0,
+          "stock": 266300
+        },
+        {
+          "date": "2026-07-31",
+          "cash": 3196.0,
+          "threeMonth": 3179.0,
+          "stock": 264400
+        },
+        {
+          "date": "2026-08-03",
+          "cash": 3260.0,
+          "threeMonth": 3212.0,
+          "stock": 262650
+        },
+        {
+          "date": "2026-08-04",
+          "cash": 3271.0,
+          "threeMonth": 3236.5,
+          "stock": 260900
+        },
+        {
+          "date": "2026-08-05",
+          "cash": 3229.0,
+          "threeMonth": 3229.5,
+          "stock": 259400
+        },
+        {
+          "date": "2026-08-06",
+          "cash": 3261.0,
+          "threeMonth": 3260.0,
+          "stock": 257900
+        },
+        {
+          "date": "2026-08-07",
+          "cash": 3279.5,
+          "threeMonth": 3280.0,
+          "stock": 256400
+        },
+        {
+          "date": "2026-08-10",
+          "cash": 3327.5,
+          "threeMonth": 3320.5,
+          "stock": 254900
+        },
+        {
+          "date": "2026-08-11",
+          "cash": 3373.0,
+          "threeMonth": 3374.0,
+          "stock": 253400
+        },
+        {
+          "date": "2026-08-12",
+          "cash": 3307.5,
+          "threeMonth": 3308.5,
+          "stock": 251700
+        },
+        {
+          "date": "2026-08-13",
+          "cash": 3279.0,
+          "threeMonth": 3275.0,
+          "stock": 250000
+        },
+        {
+          "date": "2026-08-14",
+          "cash": 3248.0,
+          "threeMonth": 3246.0,
+          "stock": 248300
+        },
+        {
+          "date": "2026-08-17",
+          "cash": 3272.0,
+          "threeMonth": 3272.0,
+          "stock": 246925
+        },
+        {
+          "date": "2026-08-18",
+          "cash": 3219.0,
+          "threeMonth": 3234.0,
+          "stock": 246925
+        },
+        {
+          "date": "2026-08-19",
+          "cash": 3191.5,
+          "threeMonth": 3212.0,
+          "stock": 246925
+        },
+        {
+          "date": "2026-08-20",
+          "cash": 3182.0,
+          "threeMonth": 3183.0,
+          "stock": 246925
+        },
+        {
+          "date": "2026-08-21",
+          "cash": 3227.0,
+          "threeMonth": 3244.0,
+          "stock": 246925
+        },
+        {
+          "date": "2026-08-24",
+          "cash": 3215.5,
+          "threeMonth": 3235.0,
+          "stock": 246925
+        },
+        {
+          "date": "2026-08-25",
+          "cash": 3188.0,
+          "threeMonth": 3206.5,
+          "stock": 246825
+        },
+        {
+          "date": "2026-08-26",
+          "cash": 3227.5,
+          "threeMonth": 3239.0,
+          "stock": 246825
+        },
+        {
+          "date": "2026-08-27",
+          "cash": 3212.5,
+          "threeMonth": 3216.0,
+          "stock": 246825
+        },
+        {
+          "date": "2026-08-28",
+          "cash": 3222.0,
+          "threeMonth": 3241.0,
+          "stock": 246725
+        },
+        {
+          "date": "2026-09-01",
+          "cash": 3261.0,
+          "threeMonth": 3261.0,
+          "stock": 246725
+        },
+        {
+          "date": "2026-09-02",
+          "cash": 3255.5,
+          "threeMonth": 3253.5,
+          "stock": 246225
+        },
+        {
+          "date": "2026-09-03",
+          "cash": 3303.0,
+          "threeMonth": 3303.5,
+          "stock": 245975
+        },
+        {
+          "date": "2026-09-04",
+          "cash": 3292.5,
+          "threeMonth": 3293.0,
+          "stock": 244525
+        },
+        {
+          "date": "2026-09-07",
+          "cash": 3310.0,
+          "threeMonth": 3308.0,
+          "stock": 244525
+        },
+        {
+          "date": "2026-09-08",
+          "cash": 3325.0,
+          "threeMonth": 3319.0,
+          "stock": 244525
+        },
+        {
+          "date": "2026-09-09",
+          "cash": 3352.0,
+          "threeMonth": 3338.0,
+          "stock": 244525
+        },
+        {
+          "date": "2026-09-10",
+          "cash": 3343.0,
+          "threeMonth": 3318.0,
+          "stock": 244350
+        },
+        {
+          "date": "2026-09-11",
+          "cash": 3274.0,
+          "threeMonth": 3250.0,
+          "stock": 244100
+        },
+        {
+          "date": "2026-09-14",
+          "cash": 3311.0,
+          "threeMonth": 3257.0,
+          "stock": 243850
+        },
+        {
+          "date": "2026-09-15",
+          "cash": 3260.0,
+          "threeMonth": 3236.0,
+          "stock": 243600
+        },
+        {
+          "date": "2026-09-16",
+          "cash": 3310.0,
+          "threeMonth": 3289.0,
+          "stock": 243600
+        },
+        {
+          "date": "2026-09-17",
+          "cash": 3303.5,
+          "threeMonth": 3285.0,
+          "stock": 242600
+        },
+        {
+          "date": "2026-09-18",
+          "cash": 3285.0,
+          "threeMonth": 3282.0,
+          "stock": 242600
+        },
+        {
+          "date": "2026-09-21",
+          "cash": 3262.5,
+          "threeMonth": 3273.0,
+          "stock": 242200
+        },
+        {
+          "date": "2026-09-22",
+          "cash": 3242.0,
+          "threeMonth": 3264.0,
+          "stock": 242125
+        },
+        {
+          "date": "2026-09-23",
+          "cash": 3240.0,
+          "threeMonth": 3260.0,
+          "stock": 241375
+        },
+        {
+          "date": "2026-09-24",
+          "cash": 3228.0,
+          "threeMonth": 3252.5,
+          "stock": 241375
+        },
+        {
+          "date": "2026-09-25",
+          "cash": 3254.0,
+          "threeMonth": 3267.0,
+          "stock": 241375
+        },
+        {
+          "date": "2026-09-28",
+          "cash": 3248.5,
+          "threeMonth": 3252.0,
+          "stock": 241375
+        },
+        {
+          "date": "2026-09-29",
+          "cash": 3225.5,
+          "threeMonth": 3232.0,
+          "stock": 241375
+        },
+        {
+          "date": "2026-09-30",
+          "cash": 3204.0,
+          "threeMonth": 3210.0,
+          "stock": 241375
+        },
+        {
+          "date": "2026-10-01",
+          "cash": 3120.0,
+          "threeMonth": 3131.0,
+          "stock": 240625
+        },
+        {
+          "date": "2026-10-02",
+          "cash": 3109.5,
+          "threeMonth": 3122.0,
+          "stock": 240375
+        },
+        {
+          "date": "2026-10-05",
+          "cash": 3107.0,
+          "threeMonth": 3118.0,
+          "stock": 240375
+        },
+        {
+          "date": "2026-10-06",
+          "cash": 3134.5,
+          "threeMonth": 3148.5,
+          "stock": 238875
+        },
+        {
+          "date": "2026-10-07",
+          "cash": 3102.5,
+          "threeMonth": 3114.0,
+          "stock": 238875
+        },
+        {
+          "date": "2026-10-08",
+          "cash": 3060.5,
+          "threeMonth": 3069.0,
+          "stock": 238875
+        },
+        {
+          "date": "2026-10-09",
+          "cash": 3055.5,
+          "threeMonth": 3070.0,
+          "stock": 238875
+        },
+        {
+          "date": "2026-10-12",
+          "cash": 3055.0,
+          "threeMonth": 3060.0,
+          "stock": 238625
+        },
+        {
+          "date": "2026-10-13",
+          "cash": 3036.0,
+          "threeMonth": 3037.0,
+          "stock": 238625
+        },
+        {
+          "date": "2026-10-14",
+          "cash": 3010.0,
+          "threeMonth": 3013.5,
+          "stock": 238375
+        },
+        {
+          "date": "2026-10-15",
+          "cash": 2999.0,
+          "threeMonth": 2994.5,
+          "stock": 238125
+        },
+        {
+          "date": "2026-10-16",
+          "cash": 3014.0,
+          "threeMonth": 3012.0,
+          "stock": 237875
+        },
+        {
+          "date": "2026-10-19",
+          "cash": 3019.0,
+          "threeMonth": 3012.0,
+          "stock": 236375
+        },
+        {
+          "date": "2026-10-20",
+          "cash": 3003.5,
+          "threeMonth": 2997.0,
+          "stock": 236225
+        },
+        {
+          "date": "2026-10-21",
+          "cash": 3031.0,
+          "threeMonth": 3024.5,
+          "stock": 236125
+        },
+        {
+          "date": "2026-10-22",
+          "cash": 3033.0,
+          "threeMonth": 3008.0,
+          "stock": 236025
+        },
+        {
+          "date": "2026-10-23",
+          "cash": 3043.0,
+          "threeMonth": 3018.0,
+          "stock": 235800
+        },
+        {
+          "date": "2026-10-26",
+          "cash": 3047.5,
+          "threeMonth": 3027.0,
+          "stock": 234050
+        },
+        {
+          "date": "2026-10-27",
+          "cash": 3078.0,
+          "threeMonth": 3064.0,
+          "stock": 232100
+        },
+        {
+          "date": "2026-10-28",
+          "cash": 3101.0,
+          "threeMonth": 3084.0,
+          "stock": 231900
+        },
+        {
+          "date": "2026-10-29",
+          "cash": 3071.0,
+          "threeMonth": 3064.0,
+          "stock": 231675
+        },
+        {
+          "date": "2026-10-30",
+          "cash": 3114.0,
+          "threeMonth": 3080.0,
+          "stock": 231200
+        },
+        {
+          "date": "2026-11-02",
+          "cash": 3095.0,
+          "threeMonth": 3060.0,
+          "stock": 230775
+        },
+        {
+          "date": "2026-11-03",
+          "cash": 3082.0,
+          "threeMonth": 3042.0,
+          "stock": 229475
+        },
+        {
+          "date": "2026-11-04",
+          "cash": 3135.0,
+          "threeMonth": 3074.0,
+          "stock": 228750
+        },
+        {
+          "date": "2026-11-05",
+          "cash": 3160.0,
+          "threeMonth": 3097.5,
+          "stock": 228475
+        },
+        {
+          "date": "2026-11-06",
+          "cash": 3117.0,
+          "threeMonth": 3050.0,
+          "stock": 227600
+        },
+        {
+          "date": "2026-11-09",
+          "cash": 3147.0,
+          "threeMonth": 3059.5,
+          "stock": 226975
+        },
+        {
+          "date": "2026-11-10",
+          "cash": 3137.0,
+          "threeMonth": 3027.0,
+          "stock": 226850
+        },
+        {
+          "date": "2026-11-11",
+          "cash": 3223.5,
+          "threeMonth": 3064.0,
+          "stock": 226725
+        },
+        {
+          "date": "2026-11-12",
+          "cash": 3155.5,
+          "threeMonth": 3032.0,
+          "stock": 226350
+        },
+        {
+          "date": "2026-11-13",
+          "cash": 3150.5,
+          "threeMonth": 3018.0,
+          "stock": 224150
+        },
+        {
+          "date": "2026-11-16",
+          "cash": 3332.0,
+          "threeMonth": 3020.0,
+          "stock": 221900
+        },
+        {
+          "date": "2026-11-17",
+          "cash": 3060.5,
+          "threeMonth": 2940.0,
+          "stock": 220350
+        },
+        {
+          "date": "2026-11-18",
+          "cash": 3095.0,
+          "threeMonth": 2865.0,
+          "stock": 226150
+        },
+        {
+          "date": "2026-11-19",
+          "cash": 3105.0,
+          "threeMonth": 2845.0,
+          "stock": 224425
+        },
+        {
+          "date": "2026-11-20",
+          "cash": 3184.5,
+          "threeMonth": 2831.5,
+          "stock": 223525
+        },
+        {
+          "date": "2026-11-23",
+          "cash": 3201.5,
+          "threeMonth": 2834.0,
+          "stock": 221400
+        },
+        {
+          "date": "2026-11-24",
+          "cash": 3120.5,
+          "threeMonth": 2789.0,
+          "stock": 220350
+        },
+        {
+          "date": "2026-11-25",
+          "cash": 2849.0,
+          "threeMonth": 2760.0,
+          "stock": 219200
+        },
+        {
+          "date": "2026-11-26",
+          "cash": 2980.0,
+          "threeMonth": 2820.5,
+          "stock": 216650
+        },
+        {
+          "date": "2026-11-27",
+          "cash": 2983.0,
+          "threeMonth": 2835.5,
+          "stock": 215625
+        },
+        {
+          "date": "2026-11-30",
+          "cash": 2929.0,
+          "threeMonth": 2806.0,
+          "stock": 215025
+        },
+        {
+          "date": "2026-12-01",
+          "cash": 2905.0,
+          "threeMonth": 2818.0,
+          "stock": 213025
+        },
+        {
+          "date": "2026-12-02",
+          "cash": 2961.0,
+          "threeMonth": 2845.0,
+          "stock": 212050
+        },
+        {
+          "date": "2026-12-03",
+          "cash": 2910.5,
+          "threeMonth": 2807.5,
+          "stock": 211825
+        },
+        {
+          "date": "2026-12-04",
+          "cash": 2997.5,
+          "threeMonth": 2842.0,
+          "stock": 211600
+        },
+        {
+          "date": "2026-12-07",
+          "cash": 2960.5,
+          "threeMonth": 2816.5,
+          "stock": 211350
+        },
+        {
+          "date": "2026-12-08",
+          "cash": 2949.0,
+          "threeMonth": 2814.0,
+          "stock": 210700
+        },
+        {
+          "date": "2026-12-09",
+          "cash": 2980.0,
+          "threeMonth": 2811.0,
+          "stock": 209700
+        },
+        {
+          "date": "2026-12-10",
+          "cash": 3080.0,
+          "threeMonth": 2812.0,
+          "stock": 210000
+        },
+        {
+          "date": "2026-12-11",
+          "cash": 2975.0,
+          "threeMonth": 2757.0,
+          "stock": 209425
+        },
+        {
+          "date": "2026-12-14",
+          "cash": 3071.0,
+          "threeMonth": 2714.5,
+          "stock": 208675
+        },
+        {
+          "date": "2026-12-15",
+          "cash": 2770.0,
+          "threeMonth": 2669.0,
+          "stock": 215275
+        },
+        {
+          "date": "2026-12-16",
+          "cash": 2925.0,
+          "threeMonth": 2690.5,
+          "stock": 218400
+        },
+        {
+          "date": "2026-12-17",
+          "cash": 2872.5,
+          "threeMonth": 2706.0,
+          "stock": 218025
+        },
+        {
+          "date": "2026-12-18",
+          "cash": 2925.0,
+          "threeMonth": 2713.0,
+          "stock": 218350
+        }
+      ],
+      "forwardCurve": null,
+      "sourceName": "Westmetall (LME Official)",
+      "sourceUrl": "https://www.westmetall.com/en/markdaten.php?action=table&field=LME_Al_cash"
+    },
+    {
+      "id": "zinc",
+      "symbol": "Zn",
+      "lmeCode": "ZS",
+      "name": "Zinc",
+      "group": "non-ferrous",
+      "subgroup": "Base Metal",
+      "unit": "USD/t",
+      "unitShort": "$/t",
+      "convertibleWeight": true,
+      "tradeDate": "2026-12-18",
+      "priceType": "Official LME Cash & 3-Month Settlement",
+      "cash": 3536.5,
+      "threeMonth": 3523.0,
+      "change": -8.5,
+      "changePct": -0.24,
+      "threeMonthChange": 5.5,
+      "threeMonthChangePct": 0.16,
+      "change30dPct": -4.79,
+      "change90dPct": -11.72,
+      "spread": -13.5,
+      "structure": "Backwardation",
+      "stock": 144700,
+      "stockChange": -850,
+      "historyAvailable": true,
+      "history": [
+        {
+          "date": "2026-07-03",
+          "cash": 3546.0,
+          "threeMonth": 3532.0,
+          "stock": 118675
+        },
+        {
+          "date": "2026-07-06",
+          "cash": 3599.0,
+          "threeMonth": 3582.0,
+          "stock": 118425
+        },
+        {
+          "date": "2026-07-07",
+          "cash": 3560.0,
+          "threeMonth": 3562.0,
+          "stock": 116350
+        },
+        {
+          "date": "2026-07-08",
+          "cash": 3529.0,
+          "threeMonth": 3537.0,
+          "stock": 115925
+        },
+        {
+          "date": "2026-07-09",
+          "cash": 3622.0,
+          "threeMonth": 3615.0,
+          "stock": 115525
+        },
+        {
+          "date": "2026-07-10",
+          "cash": 3602.0,
+          "threeMonth": 3588.0,
+          "stock": 114800
+        },
+        {
+          "date": "2026-07-13",
+          "cash": 3571.0,
+          "threeMonth": 3565.0,
+          "stock": 114275
+        },
+        {
+          "date": "2026-07-14",
+          "cash": 3589.5,
+          "threeMonth": 3587.0,
+          "stock": 113450
+        },
+        {
+          "date": "2026-07-15",
+          "cash": 3553.5,
+          "threeMonth": 3550.0,
+          "stock": 112450
+        },
+        {
+          "date": "2026-07-16",
+          "cash": 3591.0,
+          "threeMonth": 3576.5,
+          "stock": 111875
+        },
+        {
+          "date": "2026-07-17",
+          "cash": 3549.0,
+          "threeMonth": 3529.0,
+          "stock": 111725
+        },
+        {
+          "date": "2026-07-20",
+          "cash": 3575.0,
+          "threeMonth": 3545.5,
+          "stock": 109150
+        },
+        {
+          "date": "2026-07-21",
+          "cash": 3591.0,
+          "threeMonth": 3566.0,
+          "stock": 108500
+        },
+        {
+          "date": "2026-07-22",
+          "cash": 3614.0,
+          "threeMonth": 3583.0,
+          "stock": 107650
+        },
+        {
+          "date": "2026-07-23",
+          "cash": 3653.0,
+          "threeMonth": 3611.0,
+          "stock": 106075
+        },
+        {
+          "date": "2026-07-24",
+          "cash": 3633.0,
+          "threeMonth": 3592.0,
+          "stock": 105800
+        },
+        {
+          "date": "2026-07-27",
+          "cash": 3685.5,
+          "threeMonth": 3621.0,
+          "stock": 103725
+        },
+        {
+          "date": "2026-07-28",
+          "cash": 3631.5,
+          "threeMonth": 3576.0,
+          "stock": 102500
+        },
+        {
+          "date": "2026-07-29",
+          "cash": 3639.0,
+          "threeMonth": 3579.0,
+          "stock": 101800
+        },
+        {
+          "date": "2026-07-30",
+          "cash": 3662.0,
+          "threeMonth": 3601.0,
+          "stock": 100700
+        },
+        {
+          "date": "2026-07-31",
+          "cash": 3710.5,
+          "threeMonth": 3631.0,
+          "stock": 99800
+        },
+        {
+          "date": "2026-08-03",
+          "cash": 3751.0,
+          "threeMonth": 3678.0,
+          "stock": 99825
+        },
+        {
+          "date": "2026-08-04",
+          "cash": 3730.0,
+          "threeMonth": 3672.5,
+          "stock": 98650
+        },
+        {
+          "date": "2026-08-05",
+          "cash": 3737.0,
+          "threeMonth": 3693.0,
+          "stock": 98450
+        },
+        {
+          "date": "2026-08-06",
+          "cash": 3857.0,
+          "threeMonth": 3797.0,
+          "stock": 97475
+        },
+        {
+          "date": "2026-08-07",
+          "cash": 3785.0,
+          "threeMonth": 3732.0,
+          "stock": 97075
+        },
+        {
+          "date": "2026-08-10",
+          "cash": 3786.0,
+          "threeMonth": 3721.0,
+          "stock": 97125
+        },
+        {
+          "date": "2026-08-11",
+          "cash": 3822.0,
+          "threeMonth": 3741.0,
+          "stock": 97075
+        },
+        {
+          "date": "2026-08-12",
+          "cash": 3852.0,
+          "threeMonth": 3780.0,
+          "stock": 95350
+        },
+        {
+          "date": "2026-08-13",
+          "cash": 3806.0,
+          "threeMonth": 3727.5,
+          "stock": 92550
+        },
+        {
+          "date": "2026-08-14",
+          "cash": 3875.0,
+          "threeMonth": 3763.5,
+          "stock": 88000
+        },
+        {
+          "date": "2026-08-17",
+          "cash": 3855.0,
+          "threeMonth": 3768.0,
+          "stock": 86825
+        },
+        {
+          "date": "2026-08-18",
+          "cash": 3795.0,
+          "threeMonth": 3724.0,
+          "stock": 86525
+        },
+        {
+          "date": "2026-08-19",
+          "cash": 3750.0,
+          "threeMonth": 3652.0,
+          "stock": 95050
+        },
+        {
+          "date": "2026-08-20",
+          "cash": 3865.5,
+          "threeMonth": 3743.0,
+          "stock": 94400
+        },
+        {
+          "date": "2026-08-21",
+          "cash": 3980.0,
+          "threeMonth": 3824.0,
+          "stock": 93125
+        },
+        {
+          "date": "2026-08-24",
+          "cash": 3985.0,
+          "threeMonth": 3840.0,
+          "stock": 93250
+        },
+        {
+          "date": "2026-08-25",
+          "cash": 3987.0,
+          "threeMonth": 3853.0,
+          "stock": 95050
+        },
+        {
+          "date": "2026-08-26",
+          "cash": 4107.0,
+          "threeMonth": 3933.0,
+          "stock": 97325
+        },
+        {
+          "date": "2026-08-27",
+          "cash": 4107.0,
+          "threeMonth": 3890.0,
+          "stock": 97875
+        },
+        {
+          "date": "2026-08-28",
+          "cash": 4070.0,
+          "threeMonth": 3930.0,
+          "stock": 97950
+        },
+        {
+          "date": "2026-09-01",
+          "cash": 4115.0,
+          "threeMonth": 3937.0,
+          "stock": 99125
+        },
+        {
+          "date": "2026-09-02",
+          "cash": 4000.0,
+          "threeMonth": 3877.0,
+          "stock": 100525
+        },
+        {
+          "date": "2026-09-03",
+          "cash": 3995.5,
+          "threeMonth": 3868.0,
+          "stock": 110500
+        },
+        {
+          "date": "2026-09-04",
+          "cash": 4087.0,
+          "threeMonth": 3930.0,
+          "stock": 112175
+        },
+        {
+          "date": "2026-09-07",
+          "cash": 4157.0,
+          "threeMonth": 3975.0,
+          "stock": 113100
+        },
+        {
+          "date": "2026-09-08",
+          "cash": 4110.0,
+          "threeMonth": 4004.0,
+          "stock": 115375
+        },
+        {
+          "date": "2026-09-09",
+          "cash": 4186.0,
+          "threeMonth": 4036.0,
+          "stock": 115675
+        },
+        {
+          "date": "2026-09-10",
+          "cash": 4105.0,
+          "threeMonth": 3962.0,
+          "stock": 111350
+        },
+        {
+          "date": "2026-09-11",
+          "cash": 4015.0,
+          "threeMonth": 3872.0,
+          "stock": 109575
+        },
+        {
+          "date": "2026-09-14",
+          "cash": 3951.0,
+          "threeMonth": 3809.0,
+          "stock": 109550
+        },
+        {
+          "date": "2026-09-15",
+          "cash": 3922.0,
+          "threeMonth": 3794.0,
+          "stock": 111225
+        },
+        {
+          "date": "2026-09-16",
+          "cash": 3937.0,
+          "threeMonth": 3837.0,
+          "stock": 112675
+        },
+        {
+          "date": "2026-09-17",
+          "cash": 3941.0,
+          "threeMonth": 3862.0,
+          "stock": 114250
+        },
+        {
+          "date": "2026-09-18",
+          "cash": 4010.0,
+          "threeMonth": 3913.0,
+          "stock": 115300
+        },
+        {
+          "date": "2026-09-21",
+          "cash": 4018.0,
+          "threeMonth": 3931.0,
+          "stock": 116850
+        },
+        {
+          "date": "2026-09-22",
+          "cash": 4006.0,
+          "threeMonth": 3938.0,
+          "stock": 114725
+        },
+        {
+          "date": "2026-09-23",
+          "cash": 3949.0,
+          "threeMonth": 3893.0,
+          "stock": 114875
+        },
+        {
+          "date": "2026-09-24",
+          "cash": 3981.0,
+          "threeMonth": 3915.5,
+          "stock": 123200
+        },
+        {
+          "date": "2026-09-25",
+          "cash": 4060.0,
+          "threeMonth": 3952.0,
+          "stock": 121600
+        },
+        {
+          "date": "2026-09-28",
+          "cash": 3957.0,
+          "threeMonth": 3852.0,
+          "stock": 123475
+        },
+        {
+          "date": "2026-09-29",
+          "cash": 3977.0,
+          "threeMonth": 3871.0,
+          "stock": 123550
+        },
+        {
+          "date": "2026-09-30",
+          "cash": 3954.0,
+          "threeMonth": 3842.0,
+          "stock": 121600
+        },
+        {
+          "date": "2026-10-01",
+          "cash": 3834.0,
+          "threeMonth": 3766.0,
+          "stock": 123975
+        },
+        {
+          "date": "2026-10-02",
+          "cash": 3798.0,
+          "threeMonth": 3733.0,
+          "stock": 123750
+        },
+        {
+          "date": "2026-10-05",
+          "cash": 3774.0,
+          "threeMonth": 3714.0,
+          "stock": 126975
+        },
+        {
+          "date": "2026-10-06",
+          "cash": 3803.0,
+          "threeMonth": 3766.0,
+          "stock": 127275
+        },
+        {
+          "date": "2026-10-07",
+          "cash": 3799.0,
+          "threeMonth": 3756.0,
+          "stock": 127750
+        },
+        {
+          "date": "2026-10-08",
+          "cash": 3781.0,
+          "threeMonth": 3737.0,
+          "stock": 127425
+        },
+        {
+          "date": "2026-10-09",
+          "cash": 3840.0,
+          "threeMonth": 3781.5,
+          "stock": 126850
+        },
+        {
+          "date": "2026-10-12",
+          "cash": 3811.0,
+          "threeMonth": 3760.0,
+          "stock": 132850
+        },
+        {
+          "date": "2026-10-13",
+          "cash": 3821.0,
+          "threeMonth": 3756.0,
+          "stock": 138400
+        },
+        {
+          "date": "2026-10-14",
+          "cash": 3803.0,
+          "threeMonth": 3749.0,
+          "stock": 144125
+        },
+        {
+          "date": "2026-10-15",
+          "cash": 3724.0,
+          "threeMonth": 3681.5,
+          "stock": 151050
+        },
+        {
+          "date": "2026-10-16",
+          "cash": 3739.0,
+          "threeMonth": 3699.0,
+          "stock": 158275
+        },
+        {
+          "date": "2026-10-19",
+          "cash": 3776.0,
+          "threeMonth": 3737.0,
+          "stock": 163050
+        },
+        {
+          "date": "2026-10-20",
+          "cash": 3736.0,
+          "threeMonth": 3695.0,
+          "stock": 166325
+        },
+        {
+          "date": "2026-10-21",
+          "cash": 3771.0,
+          "threeMonth": 3724.0,
+          "stock": 167825
+        },
+        {
+          "date": "2026-10-22",
+          "cash": 3727.0,
+          "threeMonth": 3692.0,
+          "stock": 167075
+        },
+        {
+          "date": "2026-10-23",
+          "cash": 3790.0,
+          "threeMonth": 3726.0,
+          "stock": 167025
+        },
+        {
+          "date": "2026-10-26",
+          "cash": 3900.0,
+          "threeMonth": 3797.0,
+          "stock": 166950
+        },
+        {
+          "date": "2026-10-27",
+          "cash": 3927.0,
+          "threeMonth": 3830.0,
+          "stock": 165650
+        },
+        {
+          "date": "2026-10-28",
+          "cash": 3960.0,
+          "threeMonth": 3870.0,
+          "stock": 164625
+        },
+        {
+          "date": "2026-10-29",
+          "cash": 3980.0,
+          "threeMonth": 3880.0,
+          "stock": 162675
+        },
+        {
+          "date": "2026-10-30",
+          "cash": 3955.5,
+          "threeMonth": 3890.0,
+          "stock": 161275
+        },
+        {
+          "date": "2026-11-02",
+          "cash": 3935.0,
+          "threeMonth": 3861.0,
+          "stock": 158575
+        },
+        {
+          "date": "2026-11-03",
+          "cash": 3869.0,
+          "threeMonth": 3810.0,
+          "stock": 154350
+        },
+        {
+          "date": "2026-11-04",
+          "cash": 3875.0,
+          "threeMonth": 3840.0,
+          "stock": 150450
+        },
+        {
+          "date": "2026-11-05",
+          "cash": 3877.0,
+          "threeMonth": 3842.0,
+          "stock": 148225
+        },
+        {
+          "date": "2026-11-06",
+          "cash": 3759.0,
+          "threeMonth": 3735.0,
+          "stock": 146875
+        },
+        {
+          "date": "2026-11-09",
+          "cash": 3754.0,
+          "threeMonth": 3724.0,
+          "stock": 146375
+        },
+        {
+          "date": "2026-11-10",
+          "cash": 3768.0,
+          "threeMonth": 3734.0,
+          "stock": 144975
+        },
+        {
+          "date": "2026-11-11",
+          "cash": 3794.0,
+          "threeMonth": 3746.0,
+          "stock": 143575
+        },
+        {
+          "date": "2026-11-12",
+          "cash": 3760.5,
+          "threeMonth": 3722.0,
+          "stock": 142625
+        },
+        {
+          "date": "2026-11-13",
+          "cash": 3745.0,
+          "threeMonth": 3705.0,
+          "stock": 142625
+        },
+        {
+          "date": "2026-11-16",
+          "cash": 3848.0,
+          "threeMonth": 3715.0,
+          "stock": 141275
+        },
+        {
+          "date": "2026-11-17",
+          "cash": 3776.0,
+          "threeMonth": 3661.0,
+          "stock": 148375
+        },
+        {
+          "date": "2026-11-18",
+          "cash": 3732.0,
+          "threeMonth": 3600.0,
+          "stock": 146775
+        },
+        {
+          "date": "2026-11-19",
+          "cash": 3714.5,
+          "threeMonth": 3536.0,
+          "stock": 146200
+        },
+        {
+          "date": "2026-11-20",
+          "cash": 3670.0,
+          "threeMonth": 3502.5,
+          "stock": 145675
+        },
+        {
+          "date": "2026-11-23",
+          "cash": 3630.5,
+          "threeMonth": 3488.0,
+          "stock": 144650
+        },
+        {
+          "date": "2026-11-24",
+          "cash": 3665.0,
+          "threeMonth": 3508.0,
+          "stock": 143425
+        },
+        {
+          "date": "2026-11-25",
+          "cash": 3520.5,
+          "threeMonth": 3394.0,
+          "stock": 143450
+        },
+        {
+          "date": "2026-11-26",
+          "cash": 3646.0,
+          "threeMonth": 3523.0,
+          "stock": 143325
+        },
+        {
+          "date": "2026-11-27",
+          "cash": 3677.0,
+          "threeMonth": 3565.0,
+          "stock": 143050
+        },
+        {
+          "date": "2026-11-30",
+          "cash": 3715.0,
+          "threeMonth": 3592.5,
+          "stock": 142475
+        },
+        {
+          "date": "2026-12-01",
+          "cash": 3707.0,
+          "threeMonth": 3602.0,
+          "stock": 142475
+        },
+        {
+          "date": "2026-12-02",
+          "cash": 3711.0,
+          "threeMonth": 3602.0,
+          "stock": 142650
+        },
+        {
+          "date": "2026-12-03",
+          "cash": 3525.5,
+          "threeMonth": 3519.0,
+          "stock": 142275
+        },
+        {
+          "date": "2026-12-04",
+          "cash": 3538.5,
+          "threeMonth": 3541.5,
+          "stock": 142100
+        },
+        {
+          "date": "2026-12-07",
+          "cash": 3506.0,
+          "threeMonth": 3510.0,
+          "stock": 142525
+        },
+        {
+          "date": "2026-12-08",
+          "cash": 3481.0,
+          "threeMonth": 3480.0,
+          "stock": 144225
+        },
+        {
+          "date": "2026-12-09",
+          "cash": 3503.5,
+          "threeMonth": 3497.5,
+          "stock": 148075
+        },
+        {
+          "date": "2026-12-10",
+          "cash": 3550.0,
+          "threeMonth": 3535.0,
+          "stock": 147850
+        },
+        {
+          "date": "2026-12-11",
+          "cash": 3495.0,
+          "threeMonth": 3470.0,
+          "stock": 147575
+        },
+        {
+          "date": "2026-12-14",
+          "cash": 3421.5,
+          "threeMonth": 3413.0,
+          "stock": 147500
+        },
+        {
+          "date": "2026-12-15",
+          "cash": 3401.0,
+          "threeMonth": 3395.0,
+          "stock": 146600
+        },
+        {
+          "date": "2026-12-16",
+          "cash": 3431.0,
+          "threeMonth": 3425.0,
+          "stock": 145550
+        },
+        {
+          "date": "2026-12-17",
+          "cash": 3545.0,
+          "threeMonth": 3517.5,
+          "stock": 145550
+        },
+        {
+          "date": "2026-12-18",
+          "cash": 3536.5,
+          "threeMonth": 3523.0,
+          "stock": 144700
+        }
+      ],
+      "forwardCurve": null,
+      "sourceName": "Westmetall (LME Official)",
+      "sourceUrl": "https://www.westmetall.com/en/markdaten.php?action=table&field=LME_Zn_cash"
+    },
+    {
+      "id": "nickel",
+      "symbol": "Ni",
+      "lmeCode": "NI",
+      "name": "Nickel",
+      "group": "non-ferrous",
+      "subgroup": "Base Metal",
+      "unit": "USD/t",
+      "unitShort": "$/t",
+      "convertibleWeight": true,
+      "tradeDate": "2026-12-18",
+      "priceType": "Official LME Cash & 3-Month Settlement",
+      "cash": 14805.0,
+      "threeMonth": 15010.0,
+      "change": -120.0,
+      "changePct": -0.8,
+      "threeMonthChange": -115.0,
+      "threeMonthChangePct": -0.76,
+      "change30dPct": -4.02,
+      "change90dPct": -9.78,
+      "spread": 205.0,
+      "structure": "Contango",
+      "stock": 271914,
+      "stockChange": -2814,
+      "historyAvailable": true,
+      "history": [
+        {
+          "date": "2026-07-03",
+          "cash": 16115.0,
+          "threeMonth": 16330.0,
+          "stock": 274620
+        },
+        {
+          "date": "2026-07-06",
+          "cash": 16065.0,
+          "threeMonth": 16250.0,
+          "stock": 274620
+        },
+        {
+          "date": "2026-07-07",
+          "cash": 16160.0,
+          "threeMonth": 16350.0,
+          "stock": 274620
+        },
+        {
+          "date": "2026-07-08",
+          "cash": 16160.0,
+          "threeMonth": 16355.0,
+          "stock": 274584
+        },
+        {
+          "date": "2026-07-09",
+          "cash": 16355.0,
+          "threeMonth": 16535.0,
+          "stock": 274584
+        },
+        {
+          "date": "2026-07-10",
+          "cash": 16410.0,
+          "threeMonth": 16600.0,
+          "stock": 274584
+        },
+        {
+          "date": "2026-07-13",
+          "cash": 16405.0,
+          "threeMonth": 16600.0,
+          "stock": 274704
+        },
+        {
+          "date": "2026-07-14",
+          "cash": 16590.0,
+          "threeMonth": 16775.0,
+          "stock": 274704
+        },
+        {
+          "date": "2026-07-15",
+          "cash": 16505.0,
+          "threeMonth": 16725.0,
+          "stock": 274548
+        },
+        {
+          "date": "2026-07-16",
+          "cash": 17150.0,
+          "threeMonth": 17360.0,
+          "stock": 274848
+        },
+        {
+          "date": "2026-07-17",
+          "cash": 16725.0,
+          "threeMonth": 16870.0,
+          "stock": 274284
+        },
+        {
+          "date": "2026-07-20",
+          "cash": 16850.0,
+          "threeMonth": 17040.0,
+          "stock": 273222
+        },
+        {
+          "date": "2026-07-21",
+          "cash": 16970.0,
+          "threeMonth": 17160.0,
+          "stock": 272040
+        },
+        {
+          "date": "2026-07-22",
+          "cash": 16940.0,
+          "threeMonth": 17145.0,
+          "stock": 270528
+        },
+        {
+          "date": "2026-07-23",
+          "cash": 17200.0,
+          "threeMonth": 17420.0,
+          "stock": 268548
+        },
+        {
+          "date": "2026-07-24",
+          "cash": 17205.0,
+          "threeMonth": 17430.0,
+          "stock": 267342
+        },
+        {
+          "date": "2026-07-27",
+          "cash": 17165.0,
+          "threeMonth": 17380.0,
+          "stock": 267342
+        },
+        {
+          "date": "2026-07-28",
+          "cash": 16860.0,
+          "threeMonth": 17080.0,
+          "stock": 267522
+        },
+        {
+          "date": "2026-07-29",
+          "cash": 17000.0,
+          "threeMonth": 17195.0,
+          "stock": 267522
+        },
+        {
+          "date": "2026-07-30",
+          "cash": 16945.0,
+          "threeMonth": 17170.0,
+          "stock": 267522
+        },
+        {
+          "date": "2026-07-31",
+          "cash": 17100.0,
+          "threeMonth": 17335.0,
+          "stock": 266172
+        },
+        {
+          "date": "2026-08-03",
+          "cash": 16785.0,
+          "threeMonth": 17050.0,
+          "stock": 264876
+        },
+        {
+          "date": "2026-08-04",
+          "cash": 17125.0,
+          "threeMonth": 17310.0,
+          "stock": 264876
+        },
+        {
+          "date": "2026-08-05",
+          "cash": 16915.0,
+          "threeMonth": 17085.0,
+          "stock": 264780
+        },
+        {
+          "date": "2026-08-06",
+          "cash": 16595.0,
+          "threeMonth": 16775.0,
+          "stock": 264444
+        },
+        {
+          "date": "2026-08-07",
+          "cash": 16745.0,
+          "threeMonth": 16950.0,
+          "stock": 264444
+        },
+        {
+          "date": "2026-08-10",
+          "cash": 16775.0,
+          "threeMonth": 16980.0,
+          "stock": 264444
+        },
+        {
+          "date": "2026-08-11",
+          "cash": 16640.0,
+          "threeMonth": 16840.0,
+          "stock": 264744
+        },
+        {
+          "date": "2026-08-12",
+          "cash": 16725.0,
+          "threeMonth": 16940.0,
+          "stock": 264744
+        },
+        {
+          "date": "2026-08-13",
+          "cash": 16690.0,
+          "threeMonth": 16850.0,
+          "stock": 264732
+        },
+        {
+          "date": "2026-08-14",
+          "cash": 16575.0,
+          "threeMonth": 16785.0,
+          "stock": 264732
+        },
+        {
+          "date": "2026-08-17",
+          "cash": 16670.0,
+          "threeMonth": 16880.0,
+          "stock": 264762
+        },
+        {
+          "date": "2026-08-18",
+          "cash": 16740.0,
+          "threeMonth": 16920.0,
+          "stock": 265170
+        },
+        {
+          "date": "2026-08-19",
+          "cash": 16690.0,
+          "threeMonth": 16885.0,
+          "stock": 265248
+        },
+        {
+          "date": "2026-08-20",
+          "cash": 16660.0,
+          "threeMonth": 16860.0,
+          "stock": 268194
+        },
+        {
+          "date": "2026-08-21",
+          "cash": 16860.0,
+          "threeMonth": 17025.0,
+          "stock": 268488
+        },
+        {
+          "date": "2026-08-24",
+          "cash": 16940.0,
+          "threeMonth": 17100.0,
+          "stock": 268488
+        },
+        {
+          "date": "2026-08-25",
+          "cash": 16780.0,
+          "threeMonth": 16940.0,
+          "stock": 268608
+        },
+        {
+          "date": "2026-08-26",
+          "cash": 16895.0,
+          "threeMonth": 17050.0,
+          "stock": 268554
+        },
+        {
+          "date": "2026-08-27",
+          "cash": 16660.0,
+          "threeMonth": 16840.0,
+          "stock": 268314
+        },
+        {
+          "date": "2026-08-28",
+          "cash": 16850.0,
+          "threeMonth": 17000.0,
+          "stock": 268362
+        },
+        {
+          "date": "2026-09-01",
+          "cash": 16350.0,
+          "threeMonth": 16675.0,
+          "stock": 268536
+        },
+        {
+          "date": "2026-09-02",
+          "cash": 16530.0,
+          "threeMonth": 16675.0,
+          "stock": 268848
+        },
+        {
+          "date": "2026-09-03",
+          "cash": 16615.0,
+          "threeMonth": 16760.0,
+          "stock": 270768
+        },
+        {
+          "date": "2026-09-04",
+          "cash": 16690.0,
+          "threeMonth": 16845.0,
+          "stock": 270768
+        },
+        {
+          "date": "2026-09-07",
+          "cash": 16600.0,
+          "threeMonth": 16755.0,
+          "stock": 270744
+        },
+        {
+          "date": "2026-09-08",
+          "cash": 16675.0,
+          "threeMonth": 16820.0,
+          "stock": 271008
+        },
+        {
+          "date": "2026-09-09",
+          "cash": 16675.0,
+          "threeMonth": 16830.0,
+          "stock": 270924
+        },
+        {
+          "date": "2026-09-10",
+          "cash": 16630.0,
+          "threeMonth": 16760.0,
+          "stock": 271500
+        },
+        {
+          "date": "2026-09-11",
+          "cash": 16270.0,
+          "threeMonth": 16415.0,
+          "stock": 274320
+        },
+        {
+          "date": "2026-09-14",
+          "cash": 16205.0,
+          "threeMonth": 16400.0,
+          "stock": 274332
+        },
+        {
+          "date": "2026-09-15",
+          "cash": 16135.0,
+          "threeMonth": 16250.0,
+          "stock": 278580
+        },
+        {
+          "date": "2026-09-16",
+          "cash": 16090.0,
+          "threeMonth": 16250.0,
+          "stock": 278790
+        },
+        {
+          "date": "2026-09-17",
+          "cash": 16170.0,
+          "threeMonth": 16350.0,
+          "stock": 278790
+        },
+        {
+          "date": "2026-09-18",
+          "cash": 16055.0,
+          "threeMonth": 16180.0,
+          "stock": 278826
+        },
+        {
+          "date": "2026-09-21",
+          "cash": 16125.0,
+          "threeMonth": 16265.0,
+          "stock": 278526
+        },
+        {
+          "date": "2026-09-22",
+          "cash": 16410.0,
+          "threeMonth": 16540.0,
+          "stock": 278628
+        },
+        {
+          "date": "2026-09-23",
+          "cash": 16430.0,
+          "threeMonth": 16600.0,
+          "stock": 278598
+        },
+        {
+          "date": "2026-09-24",
+          "cash": 16320.0,
+          "threeMonth": 16475.0,
+          "stock": 278898
+        },
+        {
+          "date": "2026-09-25",
+          "cash": 16050.0,
+          "threeMonth": 16230.0,
+          "stock": 284946
+        },
+        {
+          "date": "2026-09-28",
+          "cash": 16050.0,
+          "threeMonth": 16220.0,
+          "stock": 284922
+        },
+        {
+          "date": "2026-09-29",
+          "cash": 15860.0,
+          "threeMonth": 16085.0,
+          "stock": 284898
+        },
+        {
+          "date": "2026-09-30",
+          "cash": 15860.0,
+          "threeMonth": 16060.0,
+          "stock": 284898
+        },
+        {
+          "date": "2026-10-01",
+          "cash": 15570.0,
+          "threeMonth": 15760.0,
+          "stock": 284682
+        },
+        {
+          "date": "2026-10-02",
+          "cash": 15435.0,
+          "threeMonth": 15625.0,
+          "stock": 285168
+        },
+        {
+          "date": "2026-10-05",
+          "cash": 15470.0,
+          "threeMonth": 15690.0,
+          "stock": 284970
+        },
+        {
+          "date": "2026-10-06",
+          "cash": 15530.0,
+          "threeMonth": 15720.0,
+          "stock": 284178
+        },
+        {
+          "date": "2026-10-07",
+          "cash": 15645.0,
+          "threeMonth": 15840.0,
+          "stock": 284178
+        },
+        {
+          "date": "2026-10-08",
+          "cash": 15415.0,
+          "threeMonth": 15600.0,
+          "stock": 284178
+        },
+        {
+          "date": "2026-10-09",
+          "cash": 15545.0,
+          "threeMonth": 15720.0,
+          "stock": 282864
+        },
+        {
+          "date": "2026-10-12",
+          "cash": 15515.0,
+          "threeMonth": 15720.0,
+          "stock": 282228
+        },
+        {
+          "date": "2026-10-13",
+          "cash": 15445.0,
+          "threeMonth": 15630.0,
+          "stock": 282504
+        },
+        {
+          "date": "2026-10-14",
+          "cash": 15475.0,
+          "threeMonth": 15680.0,
+          "stock": 282654
+        },
+        {
+          "date": "2026-10-15",
+          "cash": 14885.0,
+          "threeMonth": 15125.0,
+          "stock": 282066
+        },
+        {
+          "date": "2026-10-16",
+          "cash": 15170.0,
+          "threeMonth": 15355.0,
+          "stock": 279990
+        },
+        {
+          "date": "2026-10-19",
+          "cash": 15275.0,
+          "threeMonth": 15490.0,
+          "stock": 280110
+        },
+        {
+          "date": "2026-10-20",
+          "cash": 15350.0,
+          "threeMonth": 15570.0,
+          "stock": 280866
+        },
+        {
+          "date": "2026-10-21",
+          "cash": 15830.0,
+          "threeMonth": 16040.0,
+          "stock": 280866
+        },
+        {
+          "date": "2026-10-22",
+          "cash": 15935.0,
+          "threeMonth": 16135.0,
+          "stock": 280674
+        },
+        {
+          "date": "2026-10-23",
+          "cash": 15695.0,
+          "threeMonth": 15900.0,
+          "stock": 280674
+        },
+        {
+          "date": "2026-10-26",
+          "cash": 15535.0,
+          "threeMonth": 15750.0,
+          "stock": 279942
+        },
+        {
+          "date": "2026-10-27",
+          "cash": 15440.0,
+          "threeMonth": 15650.0,
+          "stock": 280218
+        },
+        {
+          "date": "2026-10-28",
+          "cash": 15580.0,
+          "threeMonth": 15750.0,
+          "stock": 278814
+        },
+        {
+          "date": "2026-10-29",
+          "cash": 15360.0,
+          "threeMonth": 15550.0,
+          "stock": 278790
+        },
+        {
+          "date": "2026-10-30",
+          "cash": 15240.0,
+          "threeMonth": 15425.0,
+          "stock": 278238
+        },
+        {
+          "date": "2026-11-02",
+          "cash": 15260.0,
+          "threeMonth": 15500.0,
+          "stock": 278238
+        },
+        {
+          "date": "2026-11-03",
+          "cash": 15200.0,
+          "threeMonth": 15375.0,
+          "stock": 277854
+        },
+        {
+          "date": "2026-11-04",
+          "cash": 15465.0,
+          "threeMonth": 15675.0,
+          "stock": 275592
+        },
+        {
+          "date": "2026-11-05",
+          "cash": 16100.0,
+          "threeMonth": 16265.0,
+          "stock": 273042
+        },
+        {
+          "date": "2026-11-06",
+          "cash": 16095.0,
+          "threeMonth": 16280.0,
+          "stock": 271968
+        },
+        {
+          "date": "2026-11-09",
+          "cash": 16190.0,
+          "threeMonth": 16400.0,
+          "stock": 271662
+        },
+        {
+          "date": "2026-11-10",
+          "cash": 15875.0,
+          "threeMonth": 16075.0,
+          "stock": 271662
+        },
+        {
+          "date": "2026-11-11",
+          "cash": 15930.0,
+          "threeMonth": 16140.0,
+          "stock": 271632
+        },
+        {
+          "date": "2026-11-12",
+          "cash": 16010.0,
+          "threeMonth": 16215.0,
+          "stock": 272526
+        },
+        {
+          "date": "2026-11-13",
+          "cash": 16025.0,
+          "threeMonth": 16230.0,
+          "stock": 272724
+        },
+        {
+          "date": "2026-11-16",
+          "cash": 15805.0,
+          "threeMonth": 16000.0,
+          "stock": 272682
+        },
+        {
+          "date": "2026-11-17",
+          "cash": 15790.0,
+          "threeMonth": 15990.0,
+          "stock": 274140
+        },
+        {
+          "date": "2026-11-18",
+          "cash": 15800.0,
+          "threeMonth": 15985.0,
+          "stock": 274116
+        },
+        {
+          "date": "2026-11-19",
+          "cash": 15425.0,
+          "threeMonth": 15625.0,
+          "stock": 275118
+        },
+        {
+          "date": "2026-11-20",
+          "cash": 15310.0,
+          "threeMonth": 15490.0,
+          "stock": 275184
+        },
+        {
+          "date": "2026-11-23",
+          "cash": 15215.0,
+          "threeMonth": 15380.0,
+          "stock": 274098
+        },
+        {
+          "date": "2026-11-24",
+          "cash": 15060.0,
+          "threeMonth": 15295.0,
+          "stock": 275604
+        },
+        {
+          "date": "2026-11-25",
+          "cash": 15035.0,
+          "threeMonth": 15210.0,
+          "stock": 275604
+        },
+        {
+          "date": "2026-11-26",
+          "cash": 15665.0,
+          "threeMonth": 15770.0,
+          "stock": 275604
+        },
+        {
+          "date": "2026-11-27",
+          "cash": 15745.0,
+          "threeMonth": 15845.0,
+          "stock": 275604
+        },
+        {
+          "date": "2026-11-30",
+          "cash": 15720.0,
+          "threeMonth": 15850.0,
+          "stock": 275604
+        },
+        {
+          "date": "2026-12-01",
+          "cash": 16030.0,
+          "threeMonth": 16185.0,
+          "stock": 277134
+        },
+        {
+          "date": "2026-12-02",
+          "cash": 15650.0,
+          "threeMonth": 15850.0,
+          "stock": 278256
+        },
+        {
+          "date": "2026-12-03",
+          "cash": 15625.0,
+          "threeMonth": 15850.0,
+          "stock": 278040
+        },
+        {
+          "date": "2026-12-04",
+          "cash": 15430.0,
+          "threeMonth": 15620.0,
+          "stock": 278010
+        },
+        {
+          "date": "2026-12-07",
+          "cash": 15270.0,
+          "threeMonth": 15490.0,
+          "stock": 278010
+        },
+        {
+          "date": "2026-12-08",
+          "cash": 15065.0,
+          "threeMonth": 15260.0,
+          "stock": 281046
+        },
+        {
+          "date": "2026-12-09",
+          "cash": 15160.0,
+          "threeMonth": 15365.0,
+          "stock": 280938
+        },
+        {
+          "date": "2026-12-10",
+          "cash": 15240.0,
+          "threeMonth": 15450.0,
+          "stock": 280488
+        },
+        {
+          "date": "2026-12-11",
+          "cash": 15025.0,
+          "threeMonth": 15230.0,
+          "stock": 281340
+        },
+        {
+          "date": "2026-12-14",
+          "cash": 14940.0,
+          "threeMonth": 15150.0,
+          "stock": 281328
+        },
+        {
+          "date": "2026-12-15",
+          "cash": 14830.0,
+          "threeMonth": 15050.0,
+          "stock": 276480
+        },
+        {
+          "date": "2026-12-16",
+          "cash": 14830.0,
+          "threeMonth": 15040.0,
+          "stock": 275862
+        },
+        {
+          "date": "2026-12-17",
+          "cash": 14925.0,
+          "threeMonth": 15125.0,
+          "stock": 274728
+        },
+        {
+          "date": "2026-12-18",
+          "cash": 14805.0,
+          "threeMonth": 15010.0,
+          "stock": 271914
+        }
+      ],
+      "forwardCurve": null,
+      "sourceName": "Westmetall (LME Official)",
+      "sourceUrl": "https://www.westmetall.com/en/markdaten.php?action=table&field=LME_Ni_cash"
+    },
+    {
+      "id": "lead",
+      "symbol": "Pb",
+      "lmeCode": "PB",
+      "name": "Lead",
+      "group": "non-ferrous",
+      "subgroup": "Base Metal",
+      "unit": "USD/t",
+      "unitShort": "$/t",
+      "convertibleWeight": true,
+      "tradeDate": "2026-12-18",
+      "priceType": "Official LME Cash & 3-Month Settlement",
+      "cash": 1847.0,
+      "threeMonth": 1872.0,
+      "change": -16.0,
+      "changePct": -0.86,
+      "threeMonthChange": -14.0,
+      "threeMonthChangePct": -0.74,
+      "change30dPct": 1.37,
+      "change90dPct": -3.25,
+      "spread": 25.0,
+      "structure": "Contango",
+      "stock": 228825,
+      "stockChange": -1025,
+      "historyAvailable": true,
+      "history": [
+        {
+          "date": "2026-07-03",
+          "cash": 1851.0,
+          "threeMonth": 1891.0,
+          "stock": 293150
+        },
+        {
+          "date": "2026-07-06",
+          "cash": 1852.5,
+          "threeMonth": 1888.0,
+          "stock": 292275
+        },
+        {
+          "date": "2026-07-07",
+          "cash": 1849.0,
+          "threeMonth": 1891.5,
+          "stock": 292075
+        },
+        {
+          "date": "2026-07-08",
+          "cash": 1851.0,
+          "threeMonth": 1895.5,
+          "stock": 291425
+        },
+        {
+          "date": "2026-07-09",
+          "cash": 1850.0,
+          "threeMonth": 1890.0,
+          "stock": 291425
+        },
+        {
+          "date": "2026-07-10",
+          "cash": 1851.0,
+          "threeMonth": 1899.5,
+          "stock": 289375
+        },
+        {
+          "date": "2026-07-13",
+          "cash": 1832.0,
+          "threeMonth": 1875.0,
+          "stock": 289375
+        },
+        {
+          "date": "2026-07-14",
+          "cash": 1803.0,
+          "threeMonth": 1856.0,
+          "stock": 370075
+        },
+        {
+          "date": "2026-07-15",
+          "cash": 1797.0,
+          "threeMonth": 1843.0,
+          "stock": 456575
+        },
+        {
+          "date": "2026-07-16",
+          "cash": 1827.5,
+          "threeMonth": 1875.0,
+          "stock": 454025
+        },
+        {
+          "date": "2026-07-17",
+          "cash": 1821.0,
+          "threeMonth": 1871.0,
+          "stock": 452075
+        },
+        {
+          "date": "2026-07-20",
+          "cash": 1830.0,
+          "threeMonth": 1874.0,
+          "stock": 451775
+        },
+        {
+          "date": "2026-07-21",
+          "cash": 1842.0,
+          "threeMonth": 1888.5,
+          "stock": 449750
+        },
+        {
+          "date": "2026-07-22",
+          "cash": 1841.5,
+          "threeMonth": 1886.0,
+          "stock": 449325
+        },
+        {
+          "date": "2026-07-23",
+          "cash": 1875.0,
+          "threeMonth": 1903.0,
+          "stock": 449325
+        },
+        {
+          "date": "2026-07-24",
+          "cash": 1865.5,
+          "threeMonth": 1902.0,
+          "stock": 448850
+        },
+        {
+          "date": "2026-07-27",
+          "cash": 1859.0,
+          "threeMonth": 1895.0,
+          "stock": 447800
+        },
+        {
+          "date": "2026-07-28",
+          "cash": 1856.0,
+          "threeMonth": 1891.0,
+          "stock": 447750
+        },
+        {
+          "date": "2026-07-29",
+          "cash": 1877.0,
+          "threeMonth": 1914.0,
+          "stock": 447200
+        },
+        {
+          "date": "2026-07-30",
+          "cash": 1863.0,
+          "threeMonth": 1900.0,
+          "stock": 445850
+        },
+        {
+          "date": "2026-07-31",
+          "cash": 1851.5,
+          "threeMonth": 1895.0,
+          "stock": 441275
+        },
+        {
+          "date": "2026-08-03",
+          "cash": 1828.0,
+          "threeMonth": 1873.0,
+          "stock": 438450
+        },
+        {
+          "date": "2026-08-04",
+          "cash": 1847.0,
+          "threeMonth": 1891.0,
+          "stock": 434875
+        },
+        {
+          "date": "2026-08-05",
+          "cash": 1845.0,
+          "threeMonth": 1890.0,
+          "stock": 431550
+        },
+        {
+          "date": "2026-08-06",
+          "cash": 1851.0,
+          "threeMonth": 1895.0,
+          "stock": 428425
+        },
+        {
+          "date": "2026-08-07",
+          "cash": 1840.5,
+          "threeMonth": 1890.0,
+          "stock": 424575
+        },
+        {
+          "date": "2026-08-10",
+          "cash": 1858.0,
+          "threeMonth": 1902.0,
+          "stock": 421800
+        },
+        {
+          "date": "2026-08-11",
+          "cash": 1878.0,
+          "threeMonth": 1907.0,
+          "stock": 420300
+        },
+        {
+          "date": "2026-08-12",
+          "cash": 1880.0,
+          "threeMonth": 1919.0,
+          "stock": 417075
+        },
+        {
+          "date": "2026-08-13",
+          "cash": 1856.0,
+          "threeMonth": 1901.0,
+          "stock": 414375
+        },
+        {
+          "date": "2026-08-14",
+          "cash": 1846.0,
+          "threeMonth": 1889.0,
+          "stock": 412675
+        },
+        {
+          "date": "2026-08-17",
+          "cash": 1851.5,
+          "threeMonth": 1898.0,
+          "stock": 410975
+        },
+        {
+          "date": "2026-08-18",
+          "cash": 1840.5,
+          "threeMonth": 1891.0,
+          "stock": 409000
+        },
+        {
+          "date": "2026-08-19",
+          "cash": 1827.0,
+          "threeMonth": 1872.0,
+          "stock": 418575
+        },
+        {
+          "date": "2026-08-20",
+          "cash": 1848.0,
+          "threeMonth": 1886.0,
+          "stock": 417100
+        },
+        {
+          "date": "2026-08-21",
+          "cash": 1857.0,
+          "threeMonth": 1898.0,
+          "stock": 416850
+        },
+        {
+          "date": "2026-08-24",
+          "cash": 1862.5,
+          "threeMonth": 1908.0,
+          "stock": 415800
+        },
+        {
+          "date": "2026-08-25",
+          "cash": 1867.0,
+          "threeMonth": 1912.0,
+          "stock": 412200
+        },
+        {
+          "date": "2026-08-26",
+          "cash": 1866.0,
+          "threeMonth": 1907.0,
+          "stock": 410600
+        },
+        {
+          "date": "2026-08-27",
+          "cash": 1872.0,
+          "threeMonth": 1903.0,
+          "stock": 408500
+        },
+        {
+          "date": "2026-08-28",
+          "cash": 1880.0,
+          "threeMonth": 1911.0,
+          "stock": 406250
+        },
+        {
+          "date": "2026-09-01",
+          "cash": 1874.0,
+          "threeMonth": 1908.0,
+          "stock": 404675
+        },
+        {
+          "date": "2026-09-02",
+          "cash": 1873.0,
+          "threeMonth": 1906.0,
+          "stock": 399600
+        },
+        {
+          "date": "2026-09-03",
+          "cash": 1870.0,
+          "threeMonth": 1905.0,
+          "stock": 396825
+        },
+        {
+          "date": "2026-09-04",
+          "cash": 1871.0,
+          "threeMonth": 1914.0,
+          "stock": 391975
+        },
+        {
+          "date": "2026-09-07",
+          "cash": 1875.0,
+          "threeMonth": 1914.5,
+          "stock": 388450
+        },
+        {
+          "date": "2026-09-08",
+          "cash": 1859.0,
+          "threeMonth": 1906.0,
+          "stock": 385050
+        },
+        {
+          "date": "2026-09-09",
+          "cash": 1871.0,
+          "threeMonth": 1908.0,
+          "stock": 384450
+        },
+        {
+          "date": "2026-09-10",
+          "cash": 1870.5,
+          "threeMonth": 1902.5,
+          "stock": 382375
+        },
+        {
+          "date": "2026-09-11",
+          "cash": 1854.0,
+          "threeMonth": 1897.0,
+          "stock": 380025
+        },
+        {
+          "date": "2026-09-14",
+          "cash": 1834.0,
+          "threeMonth": 1873.5,
+          "stock": 378525
+        },
+        {
+          "date": "2026-09-15",
+          "cash": 1829.0,
+          "threeMonth": 1875.0,
+          "stock": 379850
+        },
+        {
+          "date": "2026-09-16",
+          "cash": 1848.0,
+          "threeMonth": 1889.0,
+          "stock": 378350
+        },
+        {
+          "date": "2026-09-17",
+          "cash": 1862.0,
+          "threeMonth": 1903.0,
+          "stock": 375600
+        },
+        {
+          "date": "2026-09-18",
+          "cash": 1868.0,
+          "threeMonth": 1911.0,
+          "stock": 373625
+        },
+        {
+          "date": "2026-09-21",
+          "cash": 1890.0,
+          "threeMonth": 1928.0,
+          "stock": 372725
+        },
+        {
+          "date": "2026-09-22",
+          "cash": 1909.0,
+          "threeMonth": 1935.5,
+          "stock": 369700
+        },
+        {
+          "date": "2026-09-23",
+          "cash": 1885.5,
+          "threeMonth": 1928.0,
+          "stock": 365925
+        },
+        {
+          "date": "2026-09-24",
+          "cash": 1900.0,
+          "threeMonth": 1925.0,
+          "stock": 364075
+        },
+        {
+          "date": "2026-09-25",
+          "cash": 1902.5,
+          "threeMonth": 1929.0,
+          "stock": 362525
+        },
+        {
+          "date": "2026-09-28",
+          "cash": 1886.0,
+          "threeMonth": 1911.5,
+          "stock": 358700
+        },
+        {
+          "date": "2026-09-29",
+          "cash": 1876.0,
+          "threeMonth": 1907.0,
+          "stock": 357550
+        },
+        {
+          "date": "2026-09-30",
+          "cash": 1856.0,
+          "threeMonth": 1890.0,
+          "stock": 357350
+        },
+        {
+          "date": "2026-10-01",
+          "cash": 1837.0,
+          "threeMonth": 1869.0,
+          "stock": 356600
+        },
+        {
+          "date": "2026-10-02",
+          "cash": 1827.0,
+          "threeMonth": 1865.0,
+          "stock": 354175
+        },
+        {
+          "date": "2026-10-05",
+          "cash": 1829.5,
+          "threeMonth": 1872.0,
+          "stock": 351475
+        },
+        {
+          "date": "2026-10-06",
+          "cash": 1837.5,
+          "threeMonth": 1880.0,
+          "stock": 349625
+        },
+        {
+          "date": "2026-10-07",
+          "cash": 1844.5,
+          "threeMonth": 1884.0,
+          "stock": 349400
+        },
+        {
+          "date": "2026-10-08",
+          "cash": 1833.0,
+          "threeMonth": 1874.0,
+          "stock": 347875
+        },
+        {
+          "date": "2026-10-09",
+          "cash": 1847.0,
+          "threeMonth": 1883.5,
+          "stock": 347125
+        },
+        {
+          "date": "2026-10-12",
+          "cash": 1842.0,
+          "threeMonth": 1885.0,
+          "stock": 345550
+        },
+        {
+          "date": "2026-10-13",
+          "cash": 1860.0,
+          "threeMonth": 1895.5,
+          "stock": 341825
+        },
+        {
+          "date": "2026-10-14",
+          "cash": 1866.0,
+          "threeMonth": 1906.0,
+          "stock": 340075
+        },
+        {
+          "date": "2026-10-15",
+          "cash": 1853.0,
+          "threeMonth": 1889.0,
+          "stock": 339800
+        },
+        {
+          "date": "2026-10-16",
+          "cash": 1854.0,
+          "threeMonth": 1891.0,
+          "stock": 339275
+        },
+        {
+          "date": "2026-10-19",
+          "cash": 1856.0,
+          "threeMonth": 1891.0,
+          "stock": 338125
+        },
+        {
+          "date": "2026-10-20",
+          "cash": 1851.0,
+          "threeMonth": 1894.0,
+          "stock": 334200
+        },
+        {
+          "date": "2026-10-21",
+          "cash": 1880.0,
+          "threeMonth": 1904.0,
+          "stock": 329300
+        },
+        {
+          "date": "2026-10-22",
+          "cash": 1872.0,
+          "threeMonth": 1897.0,
+          "stock": 323975
+        },
+        {
+          "date": "2026-10-23",
+          "cash": 1886.0,
+          "threeMonth": 1908.0,
+          "stock": 322175
+        },
+        {
+          "date": "2026-10-26",
+          "cash": 1900.0,
+          "threeMonth": 1921.0,
+          "stock": 318650
+        },
+        {
+          "date": "2026-10-27",
+          "cash": 1900.0,
+          "threeMonth": 1920.0,
+          "stock": 314675
+        },
+        {
+          "date": "2026-10-28",
+          "cash": 1910.0,
+          "threeMonth": 1926.0,
+          "stock": 312675
+        },
+        {
+          "date": "2026-10-29",
+          "cash": 1878.0,
+          "threeMonth": 1909.0,
+          "stock": 311525
+        },
+        {
+          "date": "2026-10-30",
+          "cash": 1890.0,
+          "threeMonth": 1920.0,
+          "stock": 311375
+        },
+        {
+          "date": "2026-11-02",
+          "cash": 1869.5,
+          "threeMonth": 1902.0,
+          "stock": 311375
+        },
+        {
+          "date": "2026-11-03",
+          "cash": 1862.0,
+          "threeMonth": 1894.0,
+          "stock": 310900
+        },
+        {
+          "date": "2026-11-04",
+          "cash": 1858.0,
+          "threeMonth": 1886.5,
+          "stock": 310250
+        },
+        {
+          "date": "2026-11-05",
+          "cash": 1866.5,
+          "threeMonth": 1899.0,
+          "stock": 308650
+        },
+        {
+          "date": "2026-11-06",
+          "cash": 1857.0,
+          "threeMonth": 1887.0,
+          "stock": 304000
+        },
+        {
+          "date": "2026-11-09",
+          "cash": 1854.0,
+          "threeMonth": 1889.0,
+          "stock": 300300
+        },
+        {
+          "date": "2026-11-10",
+          "cash": 1846.0,
+          "threeMonth": 1882.0,
+          "stock": 300300
+        },
+        {
+          "date": "2026-11-11",
+          "cash": 1845.0,
+          "threeMonth": 1880.0,
+          "stock": 292125
+        },
+        {
+          "date": "2026-11-12",
+          "cash": 1843.0,
+          "threeMonth": 1879.0,
+          "stock": 286650
+        },
+        {
+          "date": "2026-11-13",
+          "cash": 1853.0,
+          "threeMonth": 1886.0,
+          "stock": 283350
+        },
+        {
+          "date": "2026-11-16",
+          "cash": 1856.0,
+          "threeMonth": 1886.0,
+          "stock": 279325
+        },
+        {
+          "date": "2026-11-17",
+          "cash": 1840.0,
+          "threeMonth": 1874.0,
+          "stock": 270800
+        },
+        {
+          "date": "2026-11-18",
+          "cash": 1831.0,
+          "threeMonth": 1864.0,
+          "stock": 269000
+        },
+        {
+          "date": "2026-11-19",
+          "cash": 1822.0,
+          "threeMonth": 1860.0,
+          "stock": 266325
+        },
+        {
+          "date": "2026-11-20",
+          "cash": 1825.0,
+          "threeMonth": 1861.0,
+          "stock": 261525
+        },
+        {
+          "date": "2026-11-23",
+          "cash": 1788.0,
+          "threeMonth": 1832.0,
+          "stock": 259675
+        },
+        {
+          "date": "2026-11-24",
+          "cash": 1786.0,
+          "threeMonth": 1828.0,
+          "stock": 256950
+        },
+        {
+          "date": "2026-11-25",
+          "cash": 1792.0,
+          "threeMonth": 1827.0,
+          "stock": 256675
+        },
+        {
+          "date": "2026-11-26",
+          "cash": 1844.0,
+          "threeMonth": 1869.0,
+          "stock": 253825
+        },
+        {
+          "date": "2026-11-27",
+          "cash": 1840.0,
+          "threeMonth": 1871.0,
+          "stock": 252225
+        },
+        {
+          "date": "2026-11-30",
+          "cash": 1835.0,
+          "threeMonth": 1860.0,
+          "stock": 248650
+        },
+        {
+          "date": "2026-12-01",
+          "cash": 1843.0,
+          "threeMonth": 1873.0,
+          "stock": 244025
+        },
+        {
+          "date": "2026-12-02",
+          "cash": 1856.0,
+          "threeMonth": 1876.0,
+          "stock": 242525
+        },
+        {
+          "date": "2026-12-03",
+          "cash": 1837.5,
+          "threeMonth": 1866.0,
+          "stock": 241025
+        },
+        {
+          "date": "2026-12-04",
+          "cash": 1860.0,
+          "threeMonth": 1887.0,
+          "stock": 241375
+        },
+        {
+          "date": "2026-12-07",
+          "cash": 1857.0,
+          "threeMonth": 1881.0,
+          "stock": 240100
+        },
+        {
+          "date": "2026-12-08",
+          "cash": 1858.0,
+          "threeMonth": 1881.0,
+          "stock": 239050
+        },
+        {
+          "date": "2026-12-09",
+          "cash": 1883.5,
+          "threeMonth": 1890.0,
+          "stock": 238650
+        },
+        {
+          "date": "2026-12-10",
+          "cash": 1909.0,
+          "threeMonth": 1912.5,
+          "stock": 236500
+        },
+        {
+          "date": "2026-12-11",
+          "cash": 1872.5,
+          "threeMonth": 1886.0,
+          "stock": 234625
+        },
+        {
+          "date": "2026-12-14",
+          "cash": 1850.0,
+          "threeMonth": 1880.0,
+          "stock": 234000
+        },
+        {
+          "date": "2026-12-15",
+          "cash": 1835.0,
+          "threeMonth": 1869.0,
+          "stock": 233225
+        },
+        {
+          "date": "2026-12-16",
+          "cash": 1862.5,
+          "threeMonth": 1887.0,
+          "stock": 231725
+        },
+        {
+          "date": "2026-12-17",
+          "cash": 1863.0,
+          "threeMonth": 1886.0,
+          "stock": 229850
+        },
+        {
+          "date": "2026-12-18",
+          "cash": 1847.0,
+          "threeMonth": 1872.0,
+          "stock": 228825
+        }
+      ],
+      "forwardCurve": null,
+      "sourceName": "Westmetall (LME Official)",
+      "sourceUrl": "https://www.westmetall.com/en/markdaten.php?action=table&field=LME_Pb_cash"
+    },
+    {
+      "id": "tin",
+      "symbol": "Sn",
+      "lmeCode": "SN",
+      "name": "Tin",
+      "group": "non-ferrous",
+      "subgroup": "Base Metal",
+      "unit": "USD/t",
+      "unitShort": "$/t",
+      "convertibleWeight": true,
+      "tradeDate": "2026-12-18",
+      "priceType": "Official LME Cash & 3-Month Settlement",
+      "cash": 41150.0,
+      "threeMonth": 41225.0,
+      "change": -140.0,
+      "changePct": -0.34,
+      "threeMonthChange": -25.0,
+      "threeMonthChangePct": -0.06,
+      "change30dPct": -2.49,
+      "change90dPct": -23.43,
+      "spread": 75.0,
+      "structure": "Contango",
+      "stock": 3390,
+      "stockChange": 45,
+      "historyAvailable": true,
+      "history": [
+        {
+          "date": "2026-07-03",
+          "cash": 52000.0,
+          "threeMonth": 52010.0,
+          "stock": 8455
+        },
+        {
+          "date": "2026-07-06",
+          "cash": 52525.0,
+          "threeMonth": 53025.0,
+          "stock": 8325
+        },
+        {
+          "date": "2026-07-07",
+          "cash": 52900.0,
+          "threeMonth": 53400.0,
+          "stock": 8215
+        },
+        {
+          "date": "2026-07-08",
+          "cash": 52350.0,
+          "threeMonth": 52800.0,
+          "stock": 8160
+        },
+        {
+          "date": "2026-07-09",
+          "cash": 53450.0,
+          "threeMonth": 53580.0,
+          "stock": 8050
+        },
+        {
+          "date": "2026-07-10",
+          "cash": 52575.0,
+          "threeMonth": 52950.0,
+          "stock": 8000
+        },
+        {
+          "date": "2026-07-13",
+          "cash": 52705.0,
+          "threeMonth": 53250.0,
+          "stock": 7955
+        },
+        {
+          "date": "2026-07-14",
+          "cash": 53900.0,
+          "threeMonth": 54200.0,
+          "stock": 7840
+        },
+        {
+          "date": "2026-07-15",
+          "cash": 52705.0,
+          "threeMonth": 53000.0,
+          "stock": 7795
+        },
+        {
+          "date": "2026-07-16",
+          "cash": 52860.0,
+          "threeMonth": 53225.0,
+          "stock": 7655
+        },
+        {
+          "date": "2026-07-17",
+          "cash": 52045.0,
+          "threeMonth": 52400.0,
+          "stock": 7595
+        },
+        {
+          "date": "2026-07-20",
+          "cash": 53300.0,
+          "threeMonth": 53650.0,
+          "stock": 7520
+        },
+        {
+          "date": "2026-07-21",
+          "cash": 54100.0,
+          "threeMonth": 54050.0,
+          "stock": 7490
+        },
+        {
+          "date": "2026-07-22",
+          "cash": 53900.0,
+          "threeMonth": 54100.0,
+          "stock": 7350
+        },
+        {
+          "date": "2026-07-23",
+          "cash": 53800.0,
+          "threeMonth": 54100.0,
+          "stock": 7225
+        },
+        {
+          "date": "2026-07-24",
+          "cash": 53250.0,
+          "threeMonth": 53500.0,
+          "stock": 7085
+        },
+        {
+          "date": "2026-07-27",
+          "cash": 54250.0,
+          "threeMonth": 54550.0,
+          "stock": 6710
+        },
+        {
+          "date": "2026-07-28",
+          "cash": 53600.0,
+          "threeMonth": 53625.0,
+          "stock": 6410
+        },
+        {
+          "date": "2026-07-29",
+          "cash": 53990.0,
+          "threeMonth": 54225.0,
+          "stock": 6330
+        },
+        {
+          "date": "2026-07-30",
+          "cash": 54125.0,
+          "threeMonth": 54300.0,
+          "stock": 6195
+        },
+        {
+          "date": "2026-07-31",
+          "cash": 54660.0,
+          "threeMonth": 55050.0,
+          "stock": 6010
+        },
+        {
+          "date": "2026-08-03",
+          "cash": 55200.0,
+          "threeMonth": 55550.0,
+          "stock": 5960
+        },
+        {
+          "date": "2026-08-04",
+          "cash": 55700.0,
+          "threeMonth": 55950.0,
+          "stock": 5870
+        },
+        {
+          "date": "2026-08-05",
+          "cash": 56225.0,
+          "threeMonth": 56450.0,
+          "stock": 5850
+        },
+        {
+          "date": "2026-08-06",
+          "cash": 56500.0,
+          "threeMonth": 56695.0,
+          "stock": 5795
+        },
+        {
+          "date": "2026-08-07",
+          "cash": 56100.0,
+          "threeMonth": 56300.0,
+          "stock": 5690
+        },
+        {
+          "date": "2026-08-10",
+          "cash": 55900.0,
+          "threeMonth": 56200.0,
+          "stock": 5590
+        },
+        {
+          "date": "2026-08-11",
+          "cash": 55305.0,
+          "threeMonth": 55850.0,
+          "stock": 5640
+        },
+        {
+          "date": "2026-08-12",
+          "cash": 56050.0,
+          "threeMonth": 56300.0,
+          "stock": 5590
+        },
+        {
+          "date": "2026-08-13",
+          "cash": 56150.0,
+          "threeMonth": 56300.0,
+          "stock": 5535
+        },
+        {
+          "date": "2026-08-14",
+          "cash": 56075.0,
+          "threeMonth": 56200.0,
+          "stock": 5485
+        },
+        {
+          "date": "2026-08-17",
+          "cash": 56225.0,
+          "threeMonth": 56500.0,
+          "stock": 5320
+        },
+        {
+          "date": "2026-08-18",
+          "cash": 55550.0,
+          "threeMonth": 55900.0,
+          "stock": 5300
+        },
+        {
+          "date": "2026-08-19",
+          "cash": 54375.0,
+          "threeMonth": 54755.0,
+          "stock": 5560
+        },
+        {
+          "date": "2026-08-20",
+          "cash": 54850.0,
+          "threeMonth": 54800.0,
+          "stock": 5430
+        },
+        {
+          "date": "2026-08-21",
+          "cash": 55900.0,
+          "threeMonth": 56350.0,
+          "stock": 5385
+        },
+        {
+          "date": "2026-08-24",
+          "cash": 55900.0,
+          "threeMonth": 56050.0,
+          "stock": 5230
+        },
+        {
+          "date": "2026-08-25",
+          "cash": 55700.0,
+          "threeMonth": 56000.0,
+          "stock": 5155
+        },
+        {
+          "date": "2026-08-26",
+          "cash": 55300.0,
+          "threeMonth": 55500.0,
+          "stock": 5120
+        },
+        {
+          "date": "2026-08-27",
+          "cash": 54950.0,
+          "threeMonth": 55195.0,
+          "stock": 5590
+        },
+        {
+          "date": "2026-08-28",
+          "cash": 55125.0,
+          "threeMonth": 55425.0,
+          "stock": 5550
+        },
+        {
+          "date": "2026-09-01",
+          "cash": 54725.0,
+          "threeMonth": 55100.0,
+          "stock": 5525
+        },
+        {
+          "date": "2026-09-02",
+          "cash": 53950.0,
+          "threeMonth": 54300.0,
+          "stock": 5500
+        },
+        {
+          "date": "2026-09-03",
+          "cash": 54450.0,
+          "threeMonth": 54685.0,
+          "stock": 5445
+        },
+        {
+          "date": "2026-09-04",
+          "cash": 54525.0,
+          "threeMonth": 54850.0,
+          "stock": 5470
+        },
+        {
+          "date": "2026-09-07",
+          "cash": 55100.0,
+          "threeMonth": 55300.0,
+          "stock": 5415
+        },
+        {
+          "date": "2026-09-08",
+          "cash": 54900.0,
+          "threeMonth": 55225.0,
+          "stock": 5335
+        },
+        {
+          "date": "2026-09-09",
+          "cash": 55000.0,
+          "threeMonth": 55150.0,
+          "stock": 5260
+        },
+        {
+          "date": "2026-09-10",
+          "cash": 54750.0,
+          "threeMonth": 54910.0,
+          "stock": 5155
+        },
+        {
+          "date": "2026-09-11",
+          "cash": 53755.0,
+          "threeMonth": 54000.0,
+          "stock": 5200
+        },
+        {
+          "date": "2026-09-14",
+          "cash": 52200.0,
+          "threeMonth": 52400.0,
+          "stock": 5120
+        },
+        {
+          "date": "2026-09-15",
+          "cash": 51800.0,
+          "threeMonth": 52000.0,
+          "stock": 4890
+        },
+        {
+          "date": "2026-09-16",
+          "cash": 52310.0,
+          "threeMonth": 52700.0,
+          "stock": 4990
+        },
+        {
+          "date": "2026-09-17",
+          "cash": 53000.0,
+          "threeMonth": 53090.0,
+          "stock": 4965
+        },
+        {
+          "date": "2026-09-18",
+          "cash": 53600.0,
+          "threeMonth": 53700.0,
+          "stock": 4855
+        },
+        {
+          "date": "2026-09-21",
+          "cash": 53785.0,
+          "threeMonth": 54045.0,
+          "stock": 4780
+        },
+        {
+          "date": "2026-09-22",
+          "cash": 53745.0,
+          "threeMonth": 54000.0,
+          "stock": 4645
+        },
+        {
+          "date": "2026-09-23",
+          "cash": 54050.0,
+          "threeMonth": 54250.0,
+          "stock": 4675
+        },
+        {
+          "date": "2026-09-24",
+          "cash": 53875.0,
+          "threeMonth": 54195.0,
+          "stock": 4590
+        },
+        {
+          "date": "2026-09-25",
+          "cash": 54025.0,
+          "threeMonth": 54200.0,
+          "stock": 4590
+        },
+        {
+          "date": "2026-09-28",
+          "cash": 53750.0,
+          "threeMonth": 53945.0,
+          "stock": 4565
+        },
+        {
+          "date": "2026-09-29",
+          "cash": 53950.0,
+          "threeMonth": 54075.0,
+          "stock": 4455
+        },
+        {
+          "date": "2026-09-30",
+          "cash": 54075.0,
+          "threeMonth": 54350.0,
+          "stock": 4480
+        },
+        {
+          "date": "2026-10-01",
+          "cash": 54400.0,
+          "threeMonth": 54500.0,
+          "stock": 4475
+        },
+        {
+          "date": "2026-10-02",
+          "cash": 54355.0,
+          "threeMonth": 54400.0,
+          "stock": 4475
+        },
+        {
+          "date": "2026-10-05",
+          "cash": 54250.0,
+          "threeMonth": 54325.0,
+          "stock": 4430
+        },
+        {
+          "date": "2026-10-06",
+          "cash": 54275.0,
+          "threeMonth": 54410.0,
+          "stock": 4405
+        },
+        {
+          "date": "2026-10-07",
+          "cash": 54000.0,
+          "threeMonth": 54150.0,
+          "stock": 4325
+        },
+        {
+          "date": "2026-10-08",
+          "cash": 53050.0,
+          "threeMonth": 53050.0,
+          "stock": 4310
+        },
+        {
+          "date": "2026-10-09",
+          "cash": 52900.0,
+          "threeMonth": 53050.0,
+          "stock": 4265
+        },
+        {
+          "date": "2026-10-12",
+          "cash": 53500.0,
+          "threeMonth": 53600.0,
+          "stock": 4250
+        },
+        {
+          "date": "2026-10-13",
+          "cash": 53000.0,
+          "threeMonth": 52955.0,
+          "stock": 4180
+        },
+        {
+          "date": "2026-10-14",
+          "cash": 51100.0,
+          "threeMonth": 50950.0,
+          "stock": 4215
+        },
+        {
+          "date": "2026-10-15",
+          "cash": 50100.0,
+          "threeMonth": 50000.0,
+          "stock": 4205
+        },
+        {
+          "date": "2026-10-16",
+          "cash": 50700.0,
+          "threeMonth": 50400.0,
+          "stock": 4110
+        },
+        {
+          "date": "2026-10-19",
+          "cash": 51045.0,
+          "threeMonth": 50755.0,
+          "stock": 4060
+        },
+        {
+          "date": "2026-10-20",
+          "cash": 51200.0,
+          "threeMonth": 51000.0,
+          "stock": 4035
+        },
+        {
+          "date": "2026-10-21",
+          "cash": 51550.0,
+          "threeMonth": 51275.0,
+          "stock": 4255
+        },
+        {
+          "date": "2026-10-22",
+          "cash": 50150.0,
+          "threeMonth": 50150.0,
+          "stock": 4095
+        },
+        {
+          "date": "2026-10-23",
+          "cash": 50855.0,
+          "threeMonth": 50550.0,
+          "stock": 4045
+        },
+        {
+          "date": "2026-10-26",
+          "cash": 50925.0,
+          "threeMonth": 50810.0,
+          "stock": 4000
+        },
+        {
+          "date": "2026-10-27",
+          "cash": 51300.0,
+          "threeMonth": 51260.0,
+          "stock": 4000
+        },
+        {
+          "date": "2026-10-28",
+          "cash": 51700.0,
+          "threeMonth": 51350.0,
+          "stock": 4035
+        },
+        {
+          "date": "2026-10-29",
+          "cash": 50400.0,
+          "threeMonth": 50475.0,
+          "stock": 4020
+        },
+        {
+          "date": "2026-10-30",
+          "cash": 48795.0,
+          "threeMonth": 48700.0,
+          "stock": 4030
+        },
+        {
+          "date": "2026-11-02",
+          "cash": 49520.0,
+          "threeMonth": 49350.0,
+          "stock": 4030
+        },
+        {
+          "date": "2026-11-03",
+          "cash": 47905.0,
+          "threeMonth": 47905.0,
+          "stock": 3970
+        },
+        {
+          "date": "2026-11-04",
+          "cash": 48125.0,
+          "threeMonth": 47825.0,
+          "stock": 3940
+        },
+        {
+          "date": "2026-11-05",
+          "cash": 48100.0,
+          "threeMonth": 47825.0,
+          "stock": 3940
+        },
+        {
+          "date": "2026-11-06",
+          "cash": 46325.0,
+          "threeMonth": 46275.0,
+          "stock": 3885
+        },
+        {
+          "date": "2026-11-09",
+          "cash": 46350.0,
+          "threeMonth": 46200.0,
+          "stock": 3845
+        },
+        {
+          "date": "2026-11-10",
+          "cash": 46345.0,
+          "threeMonth": 46315.0,
+          "stock": 3840
+        },
+        {
+          "date": "2026-11-11",
+          "cash": 47200.0,
+          "threeMonth": 46900.0,
+          "stock": 3790
+        },
+        {
+          "date": "2026-11-12",
+          "cash": 46650.0,
+          "threeMonth": 46260.0,
+          "stock": 3790
+        },
+        {
+          "date": "2026-11-13",
+          "cash": 48295.0,
+          "threeMonth": 47505.0,
+          "stock": 3740
+        },
+        {
+          "date": "2026-11-16",
+          "cash": 46895.0,
+          "threeMonth": 46150.0,
+          "stock": 3575
+        },
+        {
+          "date": "2026-11-17",
+          "cash": 46650.0,
+          "threeMonth": 46350.0,
+          "stock": 3600
+        },
+        {
+          "date": "2026-11-18",
+          "cash": 42050.0,
+          "threeMonth": 41805.0,
+          "stock": 3750
+        },
+        {
+          "date": "2026-11-19",
+          "cash": 42200.0,
+          "threeMonth": 41860.0,
+          "stock": 3705
+        },
+        {
+          "date": "2026-11-20",
+          "cash": 41160.0,
+          "threeMonth": 40800.0,
+          "stock": 3720
+        },
+        {
+          "date": "2026-11-23",
+          "cash": 41250.0,
+          "threeMonth": 40900.0,
+          "stock": 3670
+        },
+        {
+          "date": "2026-11-24",
+          "cash": 40825.0,
+          "threeMonth": 40900.0,
+          "stock": 3725
+        },
+        {
+          "date": "2026-11-25",
+          "cash": 38200.0,
+          "threeMonth": 38050.0,
+          "stock": 3805
+        },
+        {
+          "date": "2026-11-26",
+          "cash": 38425.0,
+          "threeMonth": 38100.0,
+          "stock": 3675
+        },
+        {
+          "date": "2026-11-27",
+          "cash": 40275.0,
+          "threeMonth": 40200.0,
+          "stock": 3680
+        },
+        {
+          "date": "2026-11-30",
+          "cash": 40525.0,
+          "threeMonth": 40000.0,
+          "stock": 3625
+        },
+        {
+          "date": "2026-12-01",
+          "cash": 41050.0,
+          "threeMonth": 40900.0,
+          "stock": 3465
+        },
+        {
+          "date": "2026-12-02",
+          "cash": 41900.0,
+          "threeMonth": 41900.0,
+          "stock": 3475
+        },
+        {
+          "date": "2026-12-03",
+          "cash": 43000.0,
+          "threeMonth": 42700.0,
+          "stock": 3485
+        },
+        {
+          "date": "2026-12-04",
+          "cash": 41700.0,
+          "threeMonth": 41050.0,
+          "stock": 3455
+        },
+        {
+          "date": "2026-12-07",
+          "cash": 41100.0,
+          "threeMonth": 40950.0,
+          "stock": 3405
+        },
+        {
+          "date": "2026-12-08",
+          "cash": 42200.0,
+          "threeMonth": 42000.0,
+          "stock": 3405
+        },
+        {
+          "date": "2026-12-09",
+          "cash": 42010.0,
+          "threeMonth": 42000.0,
+          "stock": 3440
+        },
+        {
+          "date": "2026-12-10",
+          "cash": 42125.0,
+          "threeMonth": 41950.0,
+          "stock": 3460
+        },
+        {
+          "date": "2026-12-11",
+          "cash": 41400.0,
+          "threeMonth": 41125.0,
+          "stock": 3480
+        },
+        {
+          "date": "2026-12-14",
+          "cash": 40995.0,
+          "threeMonth": 40555.0,
+          "stock": 3305
+        },
+        {
+          "date": "2026-12-15",
+          "cash": 40250.0,
+          "threeMonth": 40225.0,
+          "stock": 3200
+        },
+        {
+          "date": "2026-12-16",
+          "cash": 40605.0,
+          "threeMonth": 40510.0,
+          "stock": 3360
+        },
+        {
+          "date": "2026-12-17",
+          "cash": 41290.0,
+          "threeMonth": 41250.0,
+          "stock": 3345
+        },
+        {
+          "date": "2026-12-18",
+          "cash": 41150.0,
+          "threeMonth": 41225.0,
+          "stock": 3390
+        }
+      ],
+      "forwardCurve": null,
+      "sourceName": "Westmetall (LME Official)",
+      "sourceUrl": "https://www.westmetall.com/en/markdaten.php?action=table&field=LME_Sn_cash"
+    },
+    {
+      "id": "aluminium-alloy",
+      "symbol": "AA",
+      "lmeCode": "AA",
+      "name": "Aluminium Alloy",
+      "group": "non-ferrous",
+      "subgroup": "Secondary Alloy",
+      "unit": "USD/t",
+      "unitShort": "$/t",
+      "convertibleWeight": true,
+      "tradeDate": "2026-12-18",
+      "priceType": "Official LME Cash & 3-Month Settlement",
+      "cash": 2820.0,
+      "threeMonth": 2820.0,
+      "change": null,
+      "changePct": 0.0,
+      "threeMonthChange": null,
+      "threeMonthChangePct": 0.0,
+      "change30dPct": null,
+      "change90dPct": null,
+      "spread": 0.0,
+      "structure": "Flat",
+      "stock": null,
+      "stockChange": null,
+      "historyAvailable": false,
+      "historyNote": "Latest official LME Cash & 3M settlement verified; multi-month public daily series unavailable for this contract.",
+      "history": [],
+      "forwardCurve": null,
+      "sourceName": "Metalmetre (LME Official)",
+      "sourceUrl": "https://metalmetre.com/"
+    },
+    {
+      "id": "nasaac",
+      "symbol": "NA",
+      "lmeCode": "NA",
+      "name": "NASAAC",
+      "group": "non-ferrous",
+      "subgroup": "Secondary Alloy",
+      "unit": "USD/t",
+      "unitShort": "$/t",
+      "convertibleWeight": true,
+      "tradeDate": "2026-12-18",
+      "priceType": "Official LME Cash & 3-Month Settlement",
+      "cash": 2750.0,
+      "threeMonth": 2750.0,
+      "change": null,
+      "changePct": 0.0,
+      "threeMonthChange": null,
+      "threeMonthChangePct": 0.0,
+      "change30dPct": null,
+      "change90dPct": null,
+      "spread": 0.0,
+      "structure": "Flat",
+      "stock": null,
+      "stockChange": null,
+      "historyAvailable": false,
+      "historyNote": "Latest official LME Cash & 3M settlement verified; multi-month public daily series unavailable for this contract.",
+      "history": [],
+      "forwardCurve": null,
+      "sourceName": "Metalmetre (LME Official)",
+      "sourceUrl": "https://metalmetre.com/"
+    },
+    {
+      "id": "cobalt",
+      "symbol": "Co",
+      "lmeCode": "CO",
+      "name": "Cobalt",
+      "group": "non-ferrous",
+      "subgroup": "EV / Battery",
+      "unit": "USD/t",
+      "unitShort": "$/t",
+      "convertibleWeight": true,
+      "tradeDate": "2026-12-18",
+      "priceType": "Official LME Cash & 3-Month Settlement",
+      "cash": 49155.0,
+      "threeMonth": 49585.0,
+      "change": null,
+      "changePct": 0.0,
+      "threeMonthChange": null,
+      "threeMonthChangePct": 0.0,
+      "change30dPct": null,
+      "change90dPct": null,
+      "spread": 430.0,
+      "structure": "Contango",
+      "stock": null,
+      "stockChange": null,
+      "historyAvailable": false,
+      "historyNote": "Latest official LME Cash & 3M settlement verified; multi-month public daily series unavailable for this contract.",
+      "history": [],
+      "forwardCurve": null,
+      "sourceName": "Metalmetre (LME Official)",
+      "sourceUrl": "https://metalmetre.com/"
+    },
+    {
+      "id": "lithium-hydroxide",
+      "symbol": "LiOH",
+      "lmeCode": "LTH",
+      "name": "Lithium Hydroxide CIF",
+      "group": "non-ferrous",
+      "subgroup": "EV / Battery",
+      "unit": "USD/t",
+      "unitShort": "$/t",
+      "convertibleWeight": true,
+      "tradeDate": "2026-12-21",
+      "priceType": "LME Cash-Settled Futures (Dec 2026 Front / Mar 2027 Forward)",
+      "cash": 11773.91,
+      "threeMonth": 11860.0,
+      "change": 0.0,
+      "changePct": 0.0,
+      "threeMonthChange": 30.0,
+      "threeMonthChangePct": 0.25,
+      "change30dPct": null,
+      "change90dPct": null,
+      "spread": 86.09,
+      "structure": "Contango",
+      "stock": null,
+      "stockChange": null,
+      "historyAvailable": false,
+      "historyNote": "Daily spot history is not published in free public feeds for this cash-settled contract; live LME forward curve shown instead.",
+      "history": [],
+      "forwardCurve": [
+        {
+          "code": "LHZ2026",
+          "label": "Dec 2026",
+          "expiration": "2026-12-31",
+          "price": 11773.91,
+          "change": 0.0,
+          "changePct": 0.0,
+          "high": 11773.91,
+          "low": 11773.91
+        },
+        {
+          "code": "LHF2027",
+          "label": "Jan 2027",
+          "expiration": "2027-01-29",
+          "price": 11860.0,
+          "change": 30.0,
+          "changePct": 0.25,
+          "high": 11860.0,
+          "low": 11860.0
+        },
+        {
+          "code": "LHG2027",
+          "label": "Feb 2027",
+          "expiration": "2027-02-26",
+          "price": 11860.0,
+          "change": 30.0,
+          "changePct": 0.25,
+          "high": 11860.0,
+          "low": 11860.0
+        },
+        {
+          "code": "LHH2027",
+          "label": "Mar 2027",
+          "expiration": "2027-03-31",
+          "price": 11860.0,
+          "change": 30.0,
+          "changePct": 0.25,
+          "high": 11860.0,
+          "low": 11860.0
+        },
+        {
+          "code": "LHJ2027",
+          "label": "Apr 2027",
+          "expiration": "2027-04-30",
+          "price": 11860.0,
+          "change": 30.0,
+          "changePct": 0.25,
+          "high": 11860.0,
+          "low": 11860.0
+        },
+        {
+          "code": "LHK2027",
+          "label": "May 2027",
+          "expiration": "2027-05-28",
+          "price": 11860.0,
+          "change": 30.0,
+          "changePct": 0.25,
+          "high": 11860.0,
+          "low": 11860.0
+        },
+        {
+          "code": "LHM2027",
+          "label": "Jun 2027",
+          "expiration": "2027-06-30",
+          "price": 11860.0,
+          "change": 30.0,
+          "changePct": 0.25,
+          "high": 11860.0,
+          "low": 11860.0
+        },
+        {
+          "code": "LHN2027",
+          "label": "Jul 2027",
+          "expiration": "2027-07-30",
+          "price": 11860.0,
+          "change": 30.0,
+          "changePct": 0.25,
+          "high": 11860.0,
+          "low": 11860.0
+        },
+        {
+          "code": "LHQ2027",
+          "label": "Aug 2027",
+          "expiration": "2027-08-31",
+          "price": 11860.0,
+          "change": 30.0,
+          "changePct": 0.25,
+          "high": 11860.0,
+          "low": 11860.0
+        },
+        {
+          "code": "LHU2027",
+          "label": "Sep 2027",
+          "expiration": "2027-09-30",
+          "price": 11860.0,
+          "change": 30.0,
+          "changePct": 0.25,
+          "high": 11860.0,
+          "low": 11860.0
+        },
+        {
+          "code": "LHV2027",
+          "label": "Oct 2027",
+          "expiration": "2027-10-29",
+          "price": 11860.0,
+          "change": 30.0,
+          "changePct": 0.25,
+          "high": 11860.0,
+          "low": 11860.0
+        },
+        {
+          "code": "LHX2027",
+          "label": "Nov 2027",
+          "expiration": "2027-11-30",
+          "price": 11860.0,
+          "change": 30.0,
+          "changePct": 0.25,
+          "high": 11860.0,
+          "low": 11860.0
+        }
+      ],
+      "sourceName": "TradingView (LME Futures)",
+      "sourceUrl": "https://www.tradingview.com/symbols/LME-LH1!/contracts/"
+    },
+    {
+      "id": "steel-scrap-turkey",
+      "symbol": "SC",
+      "lmeCode": "SC",
+      "name": "Steel Scrap CFR Turkey",
+      "group": "ferrous",
+      "subgroup": "Platts Scrap",
+      "unit": "USD/t",
+      "unitShort": "$/t",
+      "convertibleWeight": true,
+      "tradeDate": "2026-12-21",
+      "priceType": "LME Cash-Settled Futures (Dec 2026 Front / Mar 2027 Forward)",
+      "cash": 391.0,
+      "threeMonth": 384.5,
+      "change": -2.5,
+      "changePct": -0.64,
+      "threeMonthChange": -2.0,
+      "threeMonthChangePct": -0.52,
+      "change30dPct": null,
+      "change90dPct": null,
+      "spread": -6.5,
+      "structure": "Backwardation",
+      "stock": null,
+      "stockChange": null,
+      "historyAvailable": false,
+      "historyNote": "Daily spot history is not published in free public feeds for this cash-settled contract; live LME forward curve shown instead.",
+      "history": [],
+      "forwardCurve": [
+        {
+          "code": "SCZ2026",
+          "label": "Dec 2026",
+          "expiration": "2026-12-31",
+          "price": 391.0,
+          "change": -2.5,
+          "changePct": -0.64,
+          "high": 391.0,
+          "low": 391.0
+        },
+        {
+          "code": "SCF2027",
+          "label": "Jan 2027",
+          "expiration": "2027-01-29",
+          "price": 382.5,
+          "change": -2.0,
+          "changePct": -0.52,
+          "high": 384.0,
+          "low": 382.5
+        },
+        {
+          "code": "SCG2027",
+          "label": "Feb 2027",
+          "expiration": "2027-02-26",
+          "price": 383.5,
+          "change": -2.5,
+          "changePct": -0.65,
+          "high": 385.5,
+          "low": 383.5
+        },
+        {
+          "code": "SCH2027",
+          "label": "Mar 2027",
+          "expiration": "2027-03-31",
+          "price": 384.5,
+          "change": -2.0,
+          "changePct": -0.52,
+          "high": 384.5,
+          "low": 384.5
+        },
+        {
+          "code": "SCJ2027",
+          "label": "Apr 2027",
+          "expiration": "2027-04-30",
+          "price": 388.0,
+          "change": -1.0,
+          "changePct": -0.26,
+          "high": 388.0,
+          "low": 388.0
+        },
+        {
+          "code": "SCK2027",
+          "label": "May 2027",
+          "expiration": "2027-05-28",
+          "price": 388.0,
+          "change": -3.0,
+          "changePct": -0.77,
+          "high": 388.0,
+          "low": 388.0
+        },
+        {
+          "code": "SCM2027",
+          "label": "Jun 2027",
+          "expiration": "2027-06-30",
+          "price": 390.5,
+          "change": -1.0,
+          "changePct": -0.26,
+          "high": 390.5,
+          "low": 390.5
+        },
+        {
+          "code": "SCN2027",
+          "label": "Jul 2027",
+          "expiration": "2027-07-30",
+          "price": 392.5,
+          "change": -2.0,
+          "changePct": -0.51,
+          "high": 392.5,
+          "low": 392.5
+        },
+        {
+          "code": "SCQ2027",
+          "label": "Aug 2027",
+          "expiration": "2027-08-31",
+          "price": 392.5,
+          "change": -1.5,
+          "changePct": -0.38,
+          "high": 392.5,
+          "low": 392.5
+        },
+        {
+          "code": "SCU2027",
+          "label": "Sep 2027",
+          "expiration": "2027-09-30",
+          "price": 394.5,
+          "change": -1.5,
+          "changePct": -0.38,
+          "high": 394.5,
+          "low": 394.5
+        },
+        {
+          "code": "SCV2027",
+          "label": "Oct 2027",
+          "expiration": "2027-10-29",
+          "price": 398.5,
+          "change": 1.0,
+          "changePct": 0.25,
+          "high": 398.5,
+          "low": 398.5
+        },
+        {
+          "code": "SCX2027",
+          "label": "Nov 2027",
+          "expiration": "2027-11-30",
+          "price": 398.5,
+          "change": 0.0,
+          "changePct": 0.0,
+          "high": 398.5,
+          "low": 398.5
+        }
+      ],
+      "sourceName": "TradingView (LME Futures)",
+      "sourceUrl": "https://www.tradingview.com/symbols/LME-SC1!/contracts/"
+    },
+    {
+      "id": "steel-rebar-turkey",
+      "symbol": "SR",
+      "lmeCode": "SR",
+      "name": "Steel Rebar FOB Turkey",
+      "group": "ferrous",
+      "subgroup": "Platts Rebar",
+      "unit": "USD/t",
+      "unitShort": "$/t",
+      "convertibleWeight": true,
+      "tradeDate": "2026-12-21",
+      "priceType": "LME Cash-Settled Futures (Dec 2026 Front / Mar 2027 Forward)",
+      "cash": 608.0,
+      "threeMonth": 600.0,
+      "change": 0.0,
+      "changePct": 0.0,
+      "threeMonthChange": 0.0,
+      "threeMonthChangePct": 0.0,
+      "change30dPct": null,
+      "change90dPct": null,
+      "spread": -8.0,
+      "structure": "Backwardation",
+      "stock": null,
+      "stockChange": null,
+      "historyAvailable": false,
+      "historyNote": "Daily spot history is not published in free public feeds for this cash-settled contract; live LME forward curve shown instead.",
+      "history": [],
+      "forwardCurve": [
+        {
+          "code": "SRZ2026",
+          "label": "Dec 2026",
+          "expiration": "2026-12-31",
+          "price": 608.0,
+          "change": 0.0,
+          "changePct": 0.0,
+          "high": 608.0,
+          "low": 608.0
+        },
+        {
+          "code": "SRF2027",
+          "label": "Jan 2027",
+          "expiration": "2027-01-29",
+          "price": 609.0,
+          "change": 0.0,
+          "changePct": 0.0,
+          "high": 609.0,
+          "low": 609.0
+        },
+        {
+          "code": "SRG2027",
+          "label": "Feb 2027",
+          "expiration": "2027-02-26",
+          "price": 600.0,
+          "change": 0.0,
+          "changePct": 0.0,
+          "high": 600.0,
+          "low": 600.0
+        },
+        {
+          "code": "SRH2027",
+          "label": "Mar 2027",
+          "expiration": "2027-03-31",
+          "price": 600.0,
+          "change": 0.0,
+          "changePct": 0.0,
+          "high": 600.0,
+          "low": 600.0
+        },
+        {
+          "code": "SRJ2027",
+          "label": "Apr 2027",
+          "expiration": "2027-04-30",
+          "price": 600.0,
+          "change": 0.0,
+          "changePct": 0.0,
+          "high": 600.0,
+          "low": 600.0
+        },
+        {
+          "code": "SRK2027",
+          "label": "May 2027",
+          "expiration": "2027-05-28",
+          "price": 600.0,
+          "change": 0.0,
+          "changePct": 0.0,
+          "high": 600.0,
+          "low": 600.0
+        },
+        {
+          "code": "SRM2027",
+          "label": "Jun 2027",
+          "expiration": "2027-06-30",
+          "price": 600.0,
+          "change": 0.0,
+          "changePct": 0.0,
+          "high": 600.0,
+          "low": 600.0
+        },
+        {
+          "code": "SRN2027",
+          "label": "Jul 2027",
+          "expiration": "2027-07-30",
+          "price": 600.0,
+          "change": 0.0,
+          "changePct": 0.0,
+          "high": 600.0,
+          "low": 600.0
+        },
+        {
+          "code": "SRQ2027",
+          "label": "Aug 2027",
+          "expiration": "2027-08-31",
+          "price": 600.0,
+          "change": 0.0,
+          "changePct": 0.0,
+          "high": 600.0,
+          "low": 600.0
+        },
+        {
+          "code": "SRU2027",
+          "label": "Sep 2027",
+          "expiration": "2027-09-30",
+          "price": 600.0,
+          "change": 0.0,
+          "changePct": 0.0,
+          "high": 600.0,
+          "low": 600.0
+        },
+        {
+          "code": "SRV2027",
+          "label": "Oct 2027",
+          "expiration": "2027-10-29",
+          "price": 600.0,
+          "change": 0.0,
+          "changePct": 0.0,
+          "high": 600.0,
+          "low": 600.0
+        },
+        {
+          "code": "SRX2027",
+          "label": "Nov 2027",
+          "expiration": "2027-11-30",
+          "price": 600.0,
+          "change": 0.0,
+          "changePct": 0.0,
+          "high": 600.0,
+          "low": 600.0
+        }
+      ],
+      "sourceName": "TradingView (LME Futures)",
+      "sourceUrl": "https://www.tradingview.com/symbols/LME-SR1!/contracts/"
+    },
+    {
+      "id": "steel-hrc-china",
+      "symbol": "HC",
+      "lmeCode": "HC",
+      "name": "Steel HRC FOB China",
+      "group": "ferrous",
+      "subgroup": "Argus HRC",
+      "unit": "USD/t",
+      "unitShort": "$/t",
+      "convertibleWeight": true,
+      "tradeDate": "2026-12-21",
+      "priceType": "LME Cash-Settled Futures (Dec 2026 Front / Mar 2027 Forward)",
+      "cash": 475.0,
+      "threeMonth": 477.5,
+      "change": 3.0,
+      "changePct": 0.64,
+      "threeMonthChange": 3.5,
+      "threeMonthChangePct": 0.74,
+      "change30dPct": null,
+      "change90dPct": null,
+      "spread": 2.5,
+      "structure": "Contango",
+      "stock": null,
+      "stockChange": null,
+      "historyAvailable": false,
+      "historyNote": "Daily spot history is not published in free public feeds for this cash-settled contract; live LME forward curve shown instead.",
+      "history": [],
+      "forwardCurve": [
+        {
+          "code": "HCZ2026",
+          "label": "Dec 2026",
+          "expiration": "2026-12-31",
+          "price": 475.0,
+          "change": 3.0,
+          "changePct": 0.64,
+          "high": 475.0,
+          "low": 475.0
+        },
+        {
+          "code": "HCF2027",
+          "label": "Jan 2027",
+          "expiration": "2027-01-29",
+          "price": 472.5,
+          "change": 1.0,
+          "changePct": 0.21,
+          "high": 473.0,
+          "low": 472.5
+        },
+        {
+          "code": "HCG2027",
+          "label": "Feb 2027",
+          "expiration": "2027-02-26",
+          "price": 476.0,
+          "change": 2.0,
+          "changePct": 0.42,
+          "high": 476.0,
+          "low": 476.0
+        },
+        {
+          "code": "HCH2027",
+          "label": "Mar 2027",
+          "expiration": "2027-03-31",
+          "price": 477.5,
+          "change": 3.5,
+          "changePct": 0.74,
+          "high": 477.5,
+          "low": 477.5
+        },
+        {
+          "code": "HCJ2027",
+          "label": "Apr 2027",
+          "expiration": "2027-04-30",
+          "price": 482.5,
+          "change": 4.0,
+          "changePct": 0.84,
+          "high": 482.5,
+          "low": 482.5
+        },
+        {
+          "code": "HCK2027",
+          "label": "May 2027",
+          "expiration": "2027-05-28",
+          "price": 482.5,
+          "change": 2.5,
+          "changePct": 0.52,
+          "high": 482.5,
+          "low": 482.5
+        },
+        {
+          "code": "HCM2027",
+          "label": "Jun 2027",
+          "expiration": "2027-06-30",
+          "price": 485.0,
+          "change": 2.0,
+          "changePct": 0.41,
+          "high": 485.0,
+          "low": 485.0
+        },
+        {
+          "code": "HCN2027",
+          "label": "Jul 2027",
+          "expiration": "2027-07-30",
+          "price": 486.5,
+          "change": 2.0,
+          "changePct": 0.41,
+          "high": 486.5,
+          "low": 486.5
+        },
+        {
+          "code": "HCQ2027",
+          "label": "Aug 2027",
+          "expiration": "2027-08-31",
+          "price": 489.0,
+          "change": 2.0,
+          "changePct": 0.41,
+          "high": 489.0,
+          "low": 489.0
+        },
+        {
+          "code": "HCU2027",
+          "label": "Sep 2027",
+          "expiration": "2027-09-30",
+          "price": 490.5,
+          "change": 2.0,
+          "changePct": 0.41,
+          "high": 490.5,
+          "low": 490.5
+        },
+        {
+          "code": "HCV2027",
+          "label": "Oct 2027",
+          "expiration": "2027-10-29",
+          "price": 493.5,
+          "change": 2.0,
+          "changePct": 0.41,
+          "high": 493.5,
+          "low": 493.5
+        },
+        {
+          "code": "HCX2027",
+          "label": "Nov 2027",
+          "expiration": "2027-11-30",
+          "price": 494.0,
+          "change": 2.0,
+          "changePct": 0.41,
+          "high": 494.0,
+          "low": 494.0
+        }
+      ],
+      "sourceName": "TradingView (LME Futures)",
+      "sourceUrl": "https://www.tradingview.com/symbols/LME-HC1!/contracts/"
+    },
+    {
+      "id": "steel-hrc-nwe",
+      "symbol": "HN",
+      "lmeCode": "HN",
+      "name": "Steel HRC NW Europe",
+      "group": "ferrous",
+      "subgroup": "Argus HRC",
+      "unit": "USD/t",
+      "unitShort": "$/t",
+      "convertibleWeight": true,
+      "tradeDate": "2026-12-21",
+      "priceType": "LME Cash-Settled Futures (Dec 2026 Front / Mar 2027 Forward)",
+      "cash": 865.13,
+      "threeMonth": 864.17,
+      "change": 2.31,
+      "changePct": 0.27,
+      "threeMonthChange": 0.44,
+      "threeMonthChangePct": 0.05,
+      "change30dPct": null,
+      "change90dPct": null,
+      "spread": -0.96,
+      "structure": "Backwardation",
+      "stock": null,
+      "stockChange": null,
+      "historyAvailable": false,
+      "historyNote": "Daily spot history is not published in free public feeds for this cash-settled contract; live LME forward curve shown instead.",
+      "history": [],
+      "forwardCurve": [
+        {
+          "code": "HNZ2026",
+          "label": "Dec 2026",
+          "expiration": "2026-12-31",
+          "price": 865.13,
+          "change": 2.31,
+          "changePct": 0.27,
+          "high": 865.13,
+          "low": 865.13
+        },
+        {
+          "code": "HNF2027",
+          "label": "Jan 2027",
+          "expiration": "2027-01-29",
+          "price": 864.17,
+          "change": 0.44,
+          "changePct": 0.05,
+          "high": 864.17,
+          "low": 864.17
+        },
+        {
+          "code": "HNG2027",
+          "label": "Feb 2027",
+          "expiration": "2027-02-26",
+          "price": 864.17,
+          "change": 0.44,
+          "changePct": 0.05,
+          "high": 864.17,
+          "low": 864.17
+        },
+        {
+          "code": "HNH2027",
+          "label": "Mar 2027",
+          "expiration": "2027-03-31",
+          "price": 864.17,
+          "change": 0.44,
+          "changePct": 0.05,
+          "high": 864.17,
+          "low": 864.17
+        },
+        {
+          "code": "HNJ2027",
+          "label": "Apr 2027",
+          "expiration": "2027-04-30",
+          "price": 864.17,
+          "change": 0.44,
+          "changePct": 0.05,
+          "high": 864.17,
+          "low": 864.17
+        },
+        {
+          "code": "HNK2027",
+          "label": "May 2027",
+          "expiration": "2027-05-28",
+          "price": 864.17,
+          "change": 0.44,
+          "changePct": 0.05,
+          "high": 864.17,
+          "low": 864.17
+        },
+        {
+          "code": "HNM2027",
+          "label": "Jun 2027",
+          "expiration": "2027-06-30",
+          "price": 864.17,
+          "change": 0.44,
+          "changePct": 0.05,
+          "high": 864.17,
+          "low": 864.17
+        },
+        {
+          "code": "HNN2027",
+          "label": "Jul 2027",
+          "expiration": "2027-07-30",
+          "price": 864.17,
+          "change": 0.44,
+          "changePct": 0.05,
+          "high": 864.17,
+          "low": 864.17
+        },
+        {
+          "code": "HNQ2027",
+          "label": "Aug 2027",
+          "expiration": "2027-08-31",
+          "price": 864.17,
+          "change": 0.44,
+          "changePct": 0.05,
+          "high": 864.17,
+          "low": 864.17
+        },
+        {
+          "code": "HNU2027",
+          "label": "Sep 2027",
+          "expiration": "2027-09-30",
+          "price": 864.17,
+          "change": 0.44,
+          "changePct": 0.05,
+          "high": 864.17,
+          "low": 864.17
+        },
+        {
+          "code": "HNV2027",
+          "label": "Oct 2027",
+          "expiration": "2027-10-29",
+          "price": 864.17,
+          "change": 0.44,
+          "changePct": 0.05,
+          "high": 864.17,
+          "low": 864.17
+        },
+        {
+          "code": "HNX2027",
+          "label": "Nov 2027",
+          "expiration": "2027-11-30",
+          "price": 864.17,
+          "change": 0.44,
+          "changePct": 0.05,
+          "high": 864.17,
+          "low": 864.17
+        }
+      ],
+      "sourceName": "TradingView (LME Futures)",
+      "sourceUrl": "https://www.tradingview.com/symbols/LME-HN1!/contracts/"
+    },
+    {
+      "id": "steel-scrap-india",
+      "symbol": "SI",
+      "lmeCode": "SI",
+      "name": "Steel Scrap CFR India",
+      "group": "ferrous",
+      "subgroup": "Platts Scrap",
+      "unit": "USD/t",
+      "unitShort": "$/t",
+      "convertibleWeight": true,
+      "tradeDate": "2026-12-21",
+      "priceType": "LME Cash-Settled Futures (Dec 2026 Front / Mar 2027 Forward)",
+      "cash": 396.13,
+      "threeMonth": 395.8,
+      "change": 0.0,
+      "changePct": 0.0,
+      "threeMonthChange": 0.2,
+      "threeMonthChangePct": 0.05,
+      "change30dPct": null,
+      "change90dPct": null,
+      "spread": -0.33,
+      "structure": "Backwardation",
+      "stock": null,
+      "stockChange": null,
+      "historyAvailable": false,
+      "historyNote": "Daily spot history is not published in free public feeds for this cash-settled contract; live LME forward curve shown instead.",
+      "history": [],
+      "forwardCurve": [
+        {
+          "code": "SIZ2026",
+          "label": "Dec 2026",
+          "expiration": "2026-12-31",
+          "price": 396.13,
+          "change": 0.0,
+          "changePct": 0.0,
+          "high": 396.13,
+          "low": 396.13
+        },
+        {
+          "code": "SIF2027",
+          "label": "Jan 2027",
+          "expiration": "2027-01-29",
+          "price": 395.8,
+          "change": 0.2,
+          "changePct": 0.05,
+          "high": 395.8,
+          "low": 395.8
+        },
+        {
+          "code": "SIG2027",
+          "label": "Feb 2027",
+          "expiration": "2027-02-26",
+          "price": 395.8,
+          "change": 0.2,
+          "changePct": 0.05,
+          "high": 395.8,
+          "low": 395.8
+        },
+        {
+          "code": "SIH2027",
+          "label": "Mar 2027",
+          "expiration": "2027-03-31",
+          "price": 395.8,
+          "change": 0.2,
+          "changePct": 0.05,
+          "high": 395.8,
+          "low": 395.8
+        },
+        {
+          "code": "SIJ2027",
+          "label": "Apr 2027",
+          "expiration": "2027-04-30",
+          "price": 395.8,
+          "change": 0.2,
+          "changePct": 0.05,
+          "high": 395.8,
+          "low": 395.8
+        },
+        {
+          "code": "SIK2027",
+          "label": "May 2027",
+          "expiration": "2027-05-28",
+          "price": 395.8,
+          "change": 0.2,
+          "changePct": 0.05,
+          "high": 395.8,
+          "low": 395.8
+        },
+        {
+          "code": "SIM2027",
+          "label": "Jun 2027",
+          "expiration": "2027-06-30",
+          "price": 395.8,
+          "change": 0.2,
+          "changePct": 0.05,
+          "high": 395.8,
+          "low": 395.8
+        },
+        {
+          "code": "SIN2027",
+          "label": "Jul 2027",
+          "expiration": "2027-07-30",
+          "price": 395.8,
+          "change": 0.2,
+          "changePct": 0.05,
+          "high": 395.8,
+          "low": 395.8
+        },
+        {
+          "code": "SIQ2027",
+          "label": "Aug 2027",
+          "expiration": "2027-08-31",
+          "price": 395.8,
+          "change": 0.2,
+          "changePct": 0.05,
+          "high": 395.8,
+          "low": 395.8
+        },
+        {
+          "code": "SIU2027",
+          "label": "Sep 2027",
+          "expiration": "2027-09-30",
+          "price": 395.8,
+          "change": 0.2,
+          "changePct": 0.05,
+          "high": 395.8,
+          "low": 395.8
+        },
+        {
+          "code": "SIV2027",
+          "label": "Oct 2027",
+          "expiration": "2027-10-29",
+          "price": 395.8,
+          "change": 0.2,
+          "changePct": 0.05,
+          "high": 395.8,
+          "low": 395.8
+        },
+        {
+          "code": "SIX2027",
+          "label": "Nov 2027",
+          "expiration": "2027-11-30",
+          "price": 395.8,
+          "change": 0.2,
+          "changePct": 0.05,
+          "high": 395.8,
+          "low": 395.8
+        }
+      ],
+      "sourceName": "TradingView (LME Futures)",
+      "sourceUrl": "https://www.tradingview.com/symbols/LME-SI1!/contracts/"
+    },
+    {
+      "id": "steel-scrap-taiwan",
+      "symbol": "ST",
+      "lmeCode": "ST",
+      "name": "Steel Scrap CFR Taiwan",
+      "group": "ferrous",
+      "subgroup": "Argus Scrap",
+      "unit": "USD/t",
+      "unitShort": "$/t",
+      "convertibleWeight": true,
+      "tradeDate": "2026-12-21",
+      "priceType": "LME Cash-Settled Futures (Dec 2026 Front / Mar 2027 Forward)",
+      "cash": 339.8,
+      "threeMonth": 339.6,
+      "change": 0.0,
+      "changePct": 0.0,
+      "threeMonthChange": -0.2,
+      "threeMonthChangePct": -0.06,
+      "change30dPct": null,
+      "change90dPct": null,
+      "spread": -0.2,
+      "structure": "Backwardation",
+      "stock": null,
+      "stockChange": null,
+      "historyAvailable": false,
+      "historyNote": "Daily spot history is not published in free public feeds for this cash-settled contract; live LME forward curve shown instead.",
+      "history": [],
+      "forwardCurve": [
+        {
+          "code": "STZ2026",
+          "label": "Dec 2026",
+          "expiration": "2026-12-31",
+          "price": 339.8,
+          "change": 0.0,
+          "changePct": 0.0,
+          "high": 339.8,
+          "low": 339.8
+        },
+        {
+          "code": "STF2027",
+          "label": "Jan 2027",
+          "expiration": "2027-01-29",
+          "price": 339.6,
+          "change": -0.2,
+          "changePct": -0.06,
+          "high": 339.6,
+          "low": 339.6
+        },
+        {
+          "code": "STG2027",
+          "label": "Feb 2027",
+          "expiration": "2027-02-26",
+          "price": 339.6,
+          "change": -0.2,
+          "changePct": -0.06,
+          "high": 339.6,
+          "low": 339.6
+        },
+        {
+          "code": "STH2027",
+          "label": "Mar 2027",
+          "expiration": "2027-03-31",
+          "price": 339.6,
+          "change": -0.2,
+          "changePct": -0.06,
+          "high": 339.6,
+          "low": 339.6
+        },
+        {
+          "code": "STJ2027",
+          "label": "Apr 2027",
+          "expiration": "2027-04-30",
+          "price": 339.6,
+          "change": -0.2,
+          "changePct": -0.06,
+          "high": 339.6,
+          "low": 339.6
+        },
+        {
+          "code": "STK2027",
+          "label": "May 2027",
+          "expiration": "2027-05-28",
+          "price": 339.6,
+          "change": -0.2,
+          "changePct": -0.06,
+          "high": 339.6,
+          "low": 339.6
+        },
+        {
+          "code": "STM2027",
+          "label": "Jun 2027",
+          "expiration": "2027-06-30",
+          "price": 339.6,
+          "change": -0.2,
+          "changePct": -0.06,
+          "high": 339.6,
+          "low": 339.6
+        },
+        {
+          "code": "STN2027",
+          "label": "Jul 2027",
+          "expiration": "2027-07-30",
+          "price": 339.6,
+          "change": -0.2,
+          "changePct": -0.06,
+          "high": 339.6,
+          "low": 339.6
+        },
+        {
+          "code": "STQ2027",
+          "label": "Aug 2027",
+          "expiration": "2027-08-31",
+          "price": 339.6,
+          "change": -0.2,
+          "changePct": -0.06,
+          "high": 339.6,
+          "low": 339.6
+        },
+        {
+          "code": "STU2027",
+          "label": "Sep 2027",
+          "expiration": "2027-09-30",
+          "price": 339.6,
+          "change": -0.2,
+          "changePct": -0.06,
+          "high": 339.6,
+          "low": 339.6
+        },
+        {
+          "code": "STV2027",
+          "label": "Oct 2027",
+          "expiration": "2027-10-29",
+          "price": 339.6,
+          "change": -0.2,
+          "changePct": -0.06,
+          "high": 339.6,
+          "low": 339.6
+        },
+        {
+          "code": "STX2027",
+          "label": "Nov 2027",
+          "expiration": "2027-11-30",
+          "price": 339.6,
+          "change": -0.2,
+          "changePct": -0.06,
+          "high": 339.6,
+          "low": 339.6
+        }
+      ],
+      "sourceName": "TradingView (LME Futures)",
+      "sourceUrl": "https://www.tradingview.com/symbols/LME-ST1!/contracts/"
+    },
+    {
+      "id": "steel-hrc-us",
+      "symbol": "HU",
+      "lmeCode": "HU",
+      "name": "Steel HRC N. America",
+      "group": "ferrous",
+      "subgroup": "Platts HRC",
+      "unit": "USD/st",
+      "unitShort": "$/st",
+      "convertibleWeight": false,
+      "tradeDate": "2026-12-21",
+      "priceType": "LME Cash-Settled Futures (Dec 2026 Front / Mar 2027 Forward)",
+      "cash": 1448.7,
+      "threeMonth": 1463.0,
+      "change": 0.0,
+      "changePct": 0.0,
+      "threeMonthChange": 1.0,
+      "threeMonthChangePct": 0.07,
+      "change30dPct": null,
+      "change90dPct": null,
+      "spread": 14.3,
+      "structure": "Contango",
+      "stock": null,
+      "stockChange": null,
+      "historyAvailable": false,
+      "historyNote": "Daily spot history is not published in free public feeds for this cash-settled contract; live LME forward curve shown instead.",
+      "history": [],
+      "forwardCurve": [
+        {
+          "code": "HUZ2026",
+          "label": "Dec 2026",
+          "expiration": "2026-12-31",
+          "price": 1448.7,
+          "change": 0.0,
+          "changePct": 0.0,
+          "high": 1448.7,
+          "low": 1448.7
+        },
+        {
+          "code": "HUF2027",
+          "label": "Jan 2027",
+          "expiration": "2027-01-29",
+          "price": 1463.0,
+          "change": 1.0,
+          "changePct": 0.07,
+          "high": 1463.0,
+          "low": 1463.0
+        },
+        {
+          "code": "HUG2027",
+          "label": "Feb 2027",
+          "expiration": "2027-02-26",
+          "price": 1463.0,
+          "change": 1.0,
+          "changePct": 0.07,
+          "high": 1463.0,
+          "low": 1463.0
+        },
+        {
+          "code": "HUH2027",
+          "label": "Mar 2027",
+          "expiration": "2027-03-31",
+          "price": 1463.0,
+          "change": 1.0,
+          "changePct": 0.07,
+          "high": 1463.0,
+          "low": 1463.0
+        },
+        {
+          "code": "HUJ2027",
+          "label": "Apr 2027",
+          "expiration": "2027-04-30",
+          "price": 1463.0,
+          "change": 1.0,
+          "changePct": 0.07,
+          "high": 1463.0,
+          "low": 1463.0
+        },
+        {
+          "code": "HUK2027",
+          "label": "May 2027",
+          "expiration": "2027-05-28",
+          "price": 1463.0,
+          "change": 1.0,
+          "changePct": 0.07,
+          "high": 1463.0,
+          "low": 1463.0
+        },
+        {
+          "code": "HUM2027",
+          "label": "Jun 2027",
+          "expiration": "2027-06-30",
+          "price": 1463.0,
+          "change": 1.0,
+          "changePct": 0.07,
+          "high": 1463.0,
+          "low": 1463.0
+        },
+        {
+          "code": "HUN2027",
+          "label": "Jul 2027",
+          "expiration": "2027-07-30",
+          "price": 1463.0,
+          "change": 1.0,
+          "changePct": 0.07,
+          "high": 1463.0,
+          "low": 1463.0
+        },
+        {
+          "code": "HUQ2027",
+          "label": "Aug 2027",
+          "expiration": "2027-08-31",
+          "price": 1463.0,
+          "change": 1.0,
+          "changePct": 0.07,
+          "high": 1463.0,
+          "low": 1463.0
+        },
+        {
+          "code": "HUU2027",
+          "label": "Sep 2027",
+          "expiration": "2027-09-30",
+          "price": 1463.0,
+          "change": 1.0,
+          "changePct": 0.07,
+          "high": 1463.0,
+          "low": 1463.0
+        },
+        {
+          "code": "HUV2027",
+          "label": "Oct 2027",
+          "expiration": "2027-10-29",
+          "price": 1463.0,
+          "change": 1.0,
+          "changePct": 0.07,
+          "high": 1463.0,
+          "low": 1463.0
+        },
+        {
+          "code": "HUX2027",
+          "label": "Nov 2027",
+          "expiration": "2027-11-30",
+          "price": 1463.0,
+          "change": 1.0,
+          "changePct": 0.07,
+          "high": 1463.0,
+          "low": 1463.0
+        }
+      ],
+      "sourceName": "TradingView (LME Futures)",
+      "sourceUrl": "https://www.tradingview.com/symbols/LME-HU1!/contracts/"
+    }
+  ]
+}
