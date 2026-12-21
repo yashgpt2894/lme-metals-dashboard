@@ -7,7 +7,7 @@
   'use strict';
 
   const DATA_URL = './data/lme-prices.json';
-  const STORAGE_THEME = 'lme-desk-theme';
+  const STORAGE_THEME = 'lme-desk-theme-v2';
   const STORAGE_UNIT = 'lme-desk-unit';
   const STORAGE_CCY = 'lme-desk-currency';
   const FX_URL = 'https://api.frankfurter.dev/v1/latest?from=USD&to=INR';
@@ -41,7 +41,7 @@
     showStockBars: true,
     showCurveRange: true,
     compareId: '',
-    theme: document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light',
+    theme: document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark',
     activeChartCtx: null,
     activePointIndex: -1,
   };
