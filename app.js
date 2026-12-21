@@ -1184,7 +1184,7 @@
       const rows = hist.map((d) => {
         const sp = isNum(d.cash) && isNum(d.threeMonth) ? d.threeMonth - d.cash : null;
         return `<tr>
-          <td class="mono">${esc(fmtDateShort(d.date))}</td>
+          <td class="mono"><span class="date-full">${esc(fmtDateShort(d.date))}</span><span class="date-short">${esc(fmtDateCompact(d.date))}</span></td>
           <td class="num"><strong>${esc(fmtPrice(d.cash, m))}</strong></td>
           <td class="num">${esc(fmtPrice(d.threeMonth, m))}</td>
           <td class="num">${isNum(sp) ? esc(fmtSignedPrice(sp, m)) : '—'}</td>
