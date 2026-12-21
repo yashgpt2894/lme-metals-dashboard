@@ -285,6 +285,20 @@ def fetch_tradingview_lme_futures(meta: dict) -> dict:
     }
 
 
+def fetch_usd_inr() -> dict:
+    """Real USD->INR rate from Frankfurter (ECB reference rates); fallback open.er-api.com. Never hardcoded."""
+    try:
+        d = json.loads(fetch_url("https://api.frankfurter.dev/v1/latest?from=USD&to=INR"))
+        rate = float(d["rates"]["INR"])
+        return {"usd_inr": rate, "date": d.get("date"), "source": "Frankfurter (ECB reference rates)", "sourceUrl": "https://api.frankfurter.dev/v1/latest?from=USD&to=INR"}
+    except Exception as e:
+        print(f"Frankfurter USD/INR failed ({e}); trying open.er-api.com", file=sys.stderr)
+    d = json.loads(fetch_url("https://open.er-api.com/v6/latest/USD"))
+    rate = float(d["rates"]["INR"])
+    date = datetime.fromtimestamp(d["time_last_update_unix"], tz=timezone.utc).strftime("%Y-%m-%d")
+    return {"usd_inr": rate, "date": date, "source": "ExchangeRate-API (open.er-api.com)", "sourceUrl": "https://open.er-api.com/v6/latest/USD"}
+
+
 def main():
     westmetall_specs = [
         {"id": "copper", "symbol": "Cu", "lmeCode": "CA", "name": "Copper", "subgroup": "Base Metal", "field": "LME_Cu_cash"},
@@ -383,7 +397,7 @@ def main():
             "withDailyHistory": sum(1 for m in metals if m["historyAvailable"]),
             "withForwardCurve": sum(1 for m in metals if m["forwardCurve"]),
         },
-        "fx": fx,
+        "fx": {**fx, **fetch_usd_inr()},
         "sources": [
             {
                 "name": "Westmetall (LME Official Settlements & Warehouse Stocks)",

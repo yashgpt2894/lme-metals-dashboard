@@ -9,6 +9,8 @@
   const DATA_URL = './data/lme-prices.json';
   const STORAGE_THEME = 'lme-desk-theme';
   const STORAGE_UNIT = 'lme-desk-unit';
+  const STORAGE_CCY = 'lme-desk-currency';
+  const FX_URL = 'https://api.frankfurter.dev/v1/latest?from=USD&to=INR';
 
   const SVG_NS = 'http://www.w3.org/2000/svg';
   const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -27,6 +29,10 @@
     unit: readStorage(STORAGE_UNIT) === 'lb' || readStorage(STORAGE_UNIT) === 'kg'
       ? readStorage(STORAGE_UNIT)
       : 't',
+    currency: readStorage(STORAGE_CCY) === 'USD' ? 'USD' : 'INR',
+    fxRate: null,
+    fxDate: null,
+    fxSource: null,
     sortKey: 'default',
     sortDir: 'asc',
     selectedId: null,
@@ -164,13 +170,34 @@
     return `${day} ${mon} ${yr} ${hh}:${mm} UTC`;
   }
 
+
+  function isInr() {
+    return state.currency === 'INR' && isNum(state.fxRate) && state.fxRate > 0;
+  }
+
+  function currencyRate() {
+    return isInr() ? state.fxRate : 1;
+  }
+
+  function ccySymbol() {
+    return isInr() ? '\u20b9' : '$';
+  }
+
+  function ccyLocale() {
+    return isInr() ? 'en-IN' : 'en-US';
+  }
+
+  function ccyCode() {
+    return isInr() ? 'INR' : 'USD';
+  }
+
   function getUnitMeta(metal, unit = state.unit) {
     const isShortTon = metal && metal.convertibleWeight === false;
     if (unit === 'lb') {
       return {
         divisor: isShortTon ? CONV.shortTon.lb : CONV.metricTon.lb,
-        short: '$/lb',
-        full: 'USD/lb',
+        short: ccySymbol() + '/lb',
+        full: ccyCode() + '/lb',
         decimals: 4,
         isNativeFallback: false,
       };
@@ -178,16 +205,16 @@
     if (unit === 'kg') {
       return {
         divisor: isShortTon ? CONV.shortTon.kg : CONV.metricTon.kg,
-        short: '$/kg',
-        full: 'USD/kg',
+        short: ccySymbol() + '/kg',
+        full: ccyCode() + '/kg',
         decimals: 3,
         isNativeFallback: false,
       };
     }
     return {
       divisor: 1,
-      short: isShortTon ? '$/st' : '$/t',
-      full: isShortTon ? 'USD/st' : 'USD/t',
+      short: ccySymbol() + (isShortTon ? '/st' : '/t'),
+      full: ccyCode() + (isShortTon ? '/st' : '/t'),
       decimals: 2,
       isNativeFallback: Boolean(isShortTon),
     };
@@ -196,36 +223,36 @@
   function convertVal(val, metal, unit = state.unit) {
     if (!isNum(val)) return null;
     const meta = getUnitMeta(metal, unit);
-    return val / meta.divisor;
+    return (val / meta.divisor) * currencyRate();
   }
 
   function fmtPrice(val, metal, options = {}) {
     if (!isNum(val)) return '—';
     const unit = options.unit || state.unit;
     const meta = getUnitMeta(metal, unit);
-    const converted = val / meta.divisor;
+    const converted = (val / meta.divisor) * currencyRate();
     const dec = options.decimals !== undefined ? options.decimals : meta.decimals;
-    const formatted = converted.toLocaleString('en-US', {
+    const formatted = converted.toLocaleString(ccyLocale(), {
       minimumFractionDigits: dec,
       maximumFractionDigits: dec,
     });
-    return options.symbol === false ? formatted : `$${formatted}`;
+    return options.symbol === false ? formatted : `${ccySymbol()}${formatted}`;
   }
 
   function fmtSignedPrice(val, metal, options = {}) {
     if (!isNum(val)) return '—';
     const unit = options.unit || state.unit;
     const meta = getUnitMeta(metal, unit);
-    const converted = val / meta.divisor;
+    const converted = (val / meta.divisor) * currencyRate();
     const dec = options.decimals !== undefined ? options.decimals : meta.decimals;
     const roundedZero = Math.abs(converted) < Math.pow(10, -(dec + 1)) ? 0 : converted;
     const sign = roundedZero > 0 ? '+' : roundedZero < 0 ? '−' : '';
-    const absStr = Math.abs(roundedZero).toLocaleString('en-US', {
+    const absStr = Math.abs(roundedZero).toLocaleString(ccyLocale(), {
       minimumFractionDigits: dec,
       maximumFractionDigits: dec,
     });
     if (options.symbol === false) return `${sign}${absStr}`;
-    return `${sign}$${absStr}`;
+    return `${sign}${ccySymbol()}${absStr}`;
   }
 
   function fmtPct(val, includePlus = true) {
@@ -328,10 +355,11 @@
      Data Loading
      -------------------------------------------------------------------------- */
 
-  async function loadData() {
+  async function loadData(opts = {}) {
+    const silent = !!opts.silent;
     dom.appError.hidden = true;
     try {
-      const res = await fetch(DATA_URL, { cache: 'no-store' });
+      const res = await fetch(DATA_URL + '?t=' + Date.now(), { cache: 'no-store' });
       if (!res.ok) {
         throw new Error(`HTTP ${res.status} (${res.statusText})`);
       }
@@ -342,6 +370,14 @@
 
       state.data = json;
       state.metalsById = new Map(json.metals.map((m) => [m.id, m]));
+      applyIntraday(json);
+      if (json.fx && isNum(json.fx.usd_inr) && !state.fxLive) {
+        state.fxRate = json.fx.usd_inr;
+        state.fxDate = json.fx.date || null;
+        state.fxSource = json.fx.source || null;
+        state.fxUrl = json.fx.sourceUrl || null;
+      }
+      if (state.currency === 'INR' && !isNum(state.fxRate)) state.currency = 'USD';
 
       // Default selection: Copper if present, otherwise first contract
       if (!state.selectedId || !state.metalsById.has(state.selectedId)) {
@@ -351,7 +387,11 @@
       // Sync default unit UI
       syncUnitButtons();
       renderAll();
+      return true;
     } catch (err) {
+      if (silent && state.data) {
+        return false;
+      }
       dom.appError.hidden = false;
       dom.appErrorMessage.innerHTML = `Could not fetch <code>${esc(DATA_URL)}</code> (${esc(err.message)}). If opening locally, serve this directory with a local HTTP server (e.g., <code>python3 -m http.server</code>) and ensure <code>./data/lme-prices.json</code> is present.`;
       dom.kpiBand.innerHTML = '';
@@ -361,7 +401,32 @@
     }
   }
 
+  function syncCurrencyUi() {
+    const code = ccyCode();
+    document.querySelectorAll('#unit-toggle .unit-btn').forEach((btn) => {
+      btn.textContent = code + '/' + btn.dataset.unit;
+    });
+    const ct = document.getElementById('currency-toggle');
+    if (ct) {
+      ct.querySelectorAll('.unit-btn').forEach((btn) => {
+        const active = btn.dataset.currency === state.currency;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+    }
+    const pill = document.getElementById('fx-pill');
+    if (pill) {
+      if (isNum(state.fxRate)) {
+        pill.innerHTML = '1 USD = \u20b9' + state.fxRate.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 4 }) + '<span class="fx-pill__meta">' + esc(state.fxSource || '') + (state.fxDate ? ' \u00b7 ' + esc(state.fxDate) : '') + '</span>';
+        if (state.fxUrl) pill.href = state.fxUrl;
+      } else {
+        pill.textContent = 'USD/INR unavailable';
+      }
+    }
+  }
+
   function syncUnitButtons() {
+    syncCurrencyUi();
     const buttons = dom.unitToggle.querySelectorAll('.unit-btn');
     buttons.forEach((btn) => {
       const active = btn.dataset.unit === state.unit;
@@ -375,6 +440,11 @@
      -------------------------------------------------------------------------- */
 
   function renderAll() {
+    renderAllCore();
+    injectIntraday();
+  }
+
+  function renderAllCore() {
     if (!state.data) return;
     renderHeaderMeta();
     renderCounts();
@@ -390,7 +460,8 @@
     // G4 FX strip
     const order = ['EURUSD', 'GBPUSD', 'USDJPY', 'USDCNY'];
     const labels = { EURUSD: 'EUR/USD', GBPUSD: 'GBP/USD', USDJPY: 'USD/JPY', USDCNY: 'USD/CNY' };
-    const fxKeys = fx ? order.filter((k) => fx[k]).concat(Object.keys(fx).filter((k) => !order.includes(k))) : [];
+    const isPair = (k) => fx[k] && typeof fx[k] === 'object' && isNum(fx[k].last);
+    const fxKeys = fx ? order.filter(isPair).concat(Object.keys(fx).filter((k) => !order.includes(k) && isPair(k))) : [];
 
     if (fxKeys.length) {
       const items = fxKeys.map((key) => {
@@ -590,18 +661,18 @@
 
     // Status copy
     const total = state.data.metals.length;
-    const unitLabel = state.unit === 't' ? 'USD/t (metric tonne)' : state.unit === 'lb' ? 'USD/lb' : 'USD/kg';
+    const unitLabel = state.unit === 't' ? `${ccyCode()}/t (metric tonne)` : state.unit === 'lb' ? `${ccyCode()}/lb` : `${ccyCode()}/kg`;
     dom.tableStatus.textContent = `Showing ${list.length} of ${total} contracts · ${unitLabel}`;
 
     const hasShortTon = list.some((m) => m.convertibleWeight === false);
     if (state.unit === 't') {
       dom.unitFootnote.innerHTML = hasShortTon
-        ? `Metric tonne basis (<span class="mono">USD/t</span>). <strong>*HU (Steel HRC N. America)</strong> is quoted per short ton (<span class="mono">USD/st</span>).`
-        : `Metric tonne basis (<span class="mono">USD/t</span>). Click any row to inspect daily history or forward curve.`;
+        ? `Metric tonne basis (<span class="mono">${ccyCode()}/t</span>). <strong>*HU (Steel HRC N. America)</strong> is quoted per short ton (<span class="mono">${ccyCode()}/st</span>).`
+        : `Metric tonne basis (<span class="mono">${ccyCode()}/t</span>). Click any row to inspect daily history or forward curve.`;
     } else if (state.unit === 'lb') {
-      dom.unitFootnote.innerHTML = `Converted to <span class="mono">USD/lb</span> (<span class="mono">2,204.62262 lb/t</span>${hasShortTon ? '; <span class="mono">2,000 lb/st</span> for HU' : ''}). Stocks remain in metric tonnes.`;
+      dom.unitFootnote.innerHTML = `Converted to <span class="mono">${ccyCode()}/lb</span> (<span class="mono">2,204.62262 lb/t</span>${hasShortTon ? '; <span class="mono">2,000 lb/st</span> for HU' : ''}). Stocks remain in metric tonnes.`;
     } else {
-      dom.unitFootnote.innerHTML = `Converted to <span class="mono">USD/kg</span> (<span class="mono">1,000 kg/t</span>${hasShortTon ? '; <span class="mono">907.18474 kg/st</span> for HU' : ''}). Stocks remain in metric tonnes.`;
+      dom.unitFootnote.innerHTML = `Converted to <span class="mono">${ccyCode()}/kg</span> (<span class="mono">1,000 kg/t</span>${hasShortTon ? '; <span class="mono">907.18474 kg/st</span> for HU' : ''}). Stocks remain in metric tonnes.`;
     }
 
     if (!list.length) {
@@ -637,7 +708,7 @@
       const symCls = m.group === 'ferrous' ? 'metal-sym metal-sym--ferrous' : 'metal-sym';
       const showUnitTag = u.isNativeFallback || state.unit !== 't';
       const unitTagHtml = showUnitTag
-        ? `<span class="unit-tag ${u.isNativeFallback ? 'unit-tag--st' : ''}">${esc(u.isNativeFallback ? 'USD/st*' : u.short)}</span>`
+        ? `<span class="unit-tag ${u.isNativeFallback ? 'unit-tag--st' : ''}">${esc(u.isNativeFallback ? ccyCode() + '/st*' : u.short)}</span>`
         : '';
 
       // Daily Change formatting (distinguish verified 0 vs null prior delta)
@@ -1224,9 +1295,9 @@
 
   function fmtAxisPrice(v, decimals) {
     if (Math.abs(v) >= 1000 && decimals <= 2) {
-      return v.toLocaleString('en-US', { maximumFractionDigits: decimals === 2 ? 0 : decimals });
+      return v.toLocaleString(ccyLocale(), { maximumFractionDigits: decimals === 2 ? 0 : decimals });
     }
-    return v.toLocaleString('en-US', {
+    return v.toLocaleString(ccyLocale(), {
       minimumFractionDigits: Math.min(decimals, 2),
       maximumFractionDigits: decimals,
     });
@@ -2031,6 +2102,197 @@
     cacheDom();
     applyTheme(state.theme);
     bindGlobalEvents();
-    loadData();
+    loadData().then(() => refreshNow());
+    startAutoRefresh();
   });
+
+  /* --------------------------------------------------------------------------
+     Auto-refresh (every 60s) + delayed intraday merge from TradingView LME feed
+     TradingView LME quotes are delayed (delayed_streaming_1800). Official
+     settlements from lme-prices.json are never overwritten; intraday quotes are
+     shown alongside and labelled.
+     -------------------------------------------------------------------------- */
+  const REFRESH_SECONDS = 60;
+  const TV_SCAN_URL = 'https://scanner.tradingview.com/futures/scan';
+  const TV_SYMBOLS = [
+    ['LME:CA1!', 'copper', '3M'], ['LME:AH1!', 'aluminium', '3M'], ['LME:ZS1!', 'zinc', '3M'],
+    ['LME:NI1!', 'nickel', '3M'], ['LME:PB1!', 'lead', '3M'], ['LME:SN1!', 'tin', '3M'],
+    ['LME:AA1!', 'aluminium-alloy', '3M'], ['LME:NA1!', 'nasaac', '3M'], ['LME:CO1!', 'cobalt', '3M'],
+    ['LME:LH1!', 'lithium-hydroxide', 'Front'],
+    ['LME:SC1!', 'steel-scrap-turkey', 'Front'], ['LME:SR1!', 'steel-rebar-turkey', 'Front'],
+    ['LME:HC1!', 'steel-hrc-china', 'Front'], ['LME:HN1!', 'steel-hrc-nwe', 'Front'],
+    ['LME:SI1!', 'steel-scrap-india', 'Front'], ['LME:ST1!', 'steel-scrap-taiwan', 'Front'],
+    ['LME:HU1!', 'steel-hrc-us', 'Front'],
+  ];
+  const auto = { remaining: REFRESH_SECONDS, paused: false, busy: false, timer: null, lastChecked: null, intraday: null, intradayOk: false, intradayCount: 0 };
+
+  function istClock(d) {
+    try {
+      return new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).format(d) + ' IST';
+    } catch (e) {
+      return d.toISOString().slice(11, 19) + ' UTC';
+    }
+  }
+
+  async function fetchIntraday() {
+    try {
+      const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const t = ctrl ? setTimeout(() => ctrl.abort(), 12000) : null;
+      const res = await fetch(TV_SCAN_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+        body: JSON.stringify({ symbols: { tickers: TV_SYMBOLS.map((s) => s[0]) }, columns: ['close', 'change', 'change_abs', 'update_mode'] }),
+        cache: 'no-store',
+        signal: ctrl ? ctrl.signal : undefined,
+      });
+      if (t) clearTimeout(t);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const json = await res.json();
+      const map = new Map();
+      for (const row of (json && json.data) || []) {
+        const d = row.d || [];
+        if (typeof d[0] === 'number' && isFinite(d[0])) {
+          map.set(row.s, { price: d[0], changePct: typeof d[1] === 'number' ? d[1] : null, change: typeof d[2] === 'number' ? d[2] : null, mode: d[3] || '' });
+        }
+      }
+      if (map.size > 0) { auto.intraday = map; auto.intradayOk = true; }
+      else { auto.intradayOk = false; }
+    } catch (e) {
+      auto.intradayOk = false;
+    }
+  }
+
+  function applyIntraday(json) {
+    const map = auto.intraday;
+    let count = 0;
+    for (const m of json.metals) {
+      m.intraday = null;
+      if (!map) continue;
+      const spec = TV_SYMBOLS.find((s) => s[1] === m.id);
+      if (!spec) continue;
+      const q = map.get(spec[0]);
+      if (!q) continue;
+      m.intraday = Object.assign({}, q, { symbol: spec[0], basis: spec[2] });
+      count++;
+    }
+    auto.intradayCount = count;
+  }
+
+  function intradayHtml(m, detail) {
+    const q = m && m.intraday;
+    if (!q) return '';
+    const u = getUnitMeta(m, state.unit);
+    const price = convertVal(q.price, m, state.unit);
+    const chg = isNum(q.changePct) ? q.changePct : null;
+    const cls = chg === null || Math.abs(chg) < 0.005 ? '' : chg > 0 ? 'chg-up' : 'chg-down';
+    const chgTxt = chg === null ? '' : ' <span class="' + cls + '">' + (chg > 0 ? '+' : chg < 0 ? '\u2212' : '') + Math.abs(chg).toFixed(2) + '%</span>';
+    const stale = auto.intradayOk ? '' : ' \u00b7 last good';
+    return '<span class="intraday-line' + (detail ? ' intraday-line--detail' : '') + '" title="TradingView ' + esc(q.symbol) + ' continuous ' + esc(q.basis) + ' quote, delayed 30 min. Official settlement is unchanged."><span class="intraday-line__label">Intraday ' + esc(q.basis) + ' \u00b7 30m delayed' + stale + '</span><span class="intraday-line__val mono">' + esc(fmtPrice(q.price, m)) + '</span>' + chgTxt + '</span>';
+  }
+
+  function injectIntraday() {
+    if (!state.data) return;
+    document.querySelectorAll('[data-metal-id], [data-row-id], tr[data-id]').forEach((row) => {
+      const id = row.dataset.metalId || row.dataset.rowId || row.dataset.id;
+      const m = state.metalsById.get(id);
+      if (!m || !m.intraday) return;
+      const cell = row.querySelector('.metal-cell, .metal-name, td');
+      if (!cell || cell.querySelector('.intraday-line')) return;
+      cell.insertAdjacentHTML('beforeend', intradayHtml(m, false));
+    });
+    const sel = state.metalsById.get(state.selectedId);
+    const panel = document.getElementById('detail-panel') || document.querySelector('.detail-panel, .contract-detail');
+    if (sel && sel.intraday && panel && !panel.querySelector('.intraday-line--detail')) {
+      const host = panel.querySelector('.detail-header');
+      if (host) host.insertAdjacentHTML('afterend', intradayHtml(sel, true));
+      else panel.insertAdjacentHTML('beforeend', intradayHtml(sel, true));
+    }
+  }
+
+  function updateRefreshUi() {
+    const ctl = document.getElementById('refresh-ctl');
+    const cd = document.getElementById('refresh-countdown');
+    const pause = document.getElementById('refresh-pause');
+    if (!ctl || !cd) return;
+    ctl.classList.toggle('is-paused', auto.paused);
+    ctl.classList.toggle('is-busy', auto.busy);
+    cd.textContent = auto.busy ? 'Refreshing\u2026' : auto.paused ? 'Auto-refresh paused' : 'Refresh in ' + auto.remaining + 's';
+    if (pause) { pause.textContent = auto.paused ? 'Resume' : 'Pause'; pause.setAttribute('aria-pressed', String(auto.paused)); }
+    const lc = document.getElementById('refresh-last-checked');
+    if (lc) lc.textContent = auto.lastChecked ? istClock(auto.lastChecked) : '\u2014';
+    const note = document.getElementById('refresh-live-note');
+    if (note) note.textContent = auto.intradayCount ? '\u00b7 ' + auto.intradayCount + ' intraday quotes (TradingView, 30m delayed)' : '';
+  }
+
+
+  async function fetchFxLive() {
+    try {
+      const res = await fetch(FX_URL, { cache: 'no-store' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const d = await res.json();
+      const rate = d && d.rates ? Number(d.rates.INR) : NaN;
+      if (isFinite(rate) && rate > 0) {
+        state.fxRate = rate;
+        state.fxDate = d.date || null;
+        state.fxSource = 'Frankfurter (ECB)';
+        state.fxUrl = FX_URL;
+        state.fxLive = true;
+      }
+    } catch (e) {
+      try {
+        const res2 = await fetch('https://open.er-api.com/v6/latest/USD', { cache: 'no-store' });
+        const d2 = await res2.json();
+        const rate2 = d2 && d2.rates ? Number(d2.rates.INR) : NaN;
+        if (isFinite(rate2) && rate2 > 0) {
+          state.fxRate = rate2;
+          state.fxDate = d2.time_last_update_unix ? new Date(d2.time_last_update_unix * 1000).toISOString().slice(0, 10) : null;
+          state.fxSource = 'ExchangeRate-API';
+          state.fxUrl = 'https://open.er-api.com/v6/latest/USD';
+          state.fxLive = true;
+        }
+      } catch (e2) { /* keep last verified rate from lme-prices.json */ }
+    }
+  }
+
+  async function refreshNow() {
+    if (auto.busy) return;
+    auto.busy = true;
+    updateRefreshUi();
+    await Promise.all([fetchIntraday(), fetchFxLive()]);
+    await loadData({ silent: true });
+    auto.lastChecked = new Date();
+    auto.busy = false;
+    auto.remaining = REFRESH_SECONDS;
+    updateRefreshUi();
+  }
+
+  function bindCurrencyToggle() {
+    const ct = document.getElementById('currency-toggle');
+    if (!ct) return;
+    ct.addEventListener('click', (e) => {
+      const btn = e.target.closest('.unit-btn');
+      if (!btn) return;
+      const next = btn.dataset.currency === 'USD' ? 'USD' : 'INR';
+      if (next === 'INR' && !isNum(state.fxRate)) return;
+      if (next === state.currency) return;
+      state.currency = next;
+      writeStorage(STORAGE_CCY, next);
+      renderAll();
+      syncUnitButtons();
+    });
+  }
+
+  function startAutoRefresh() {
+    bindCurrencyToggle();
+    const pause = document.getElementById('refresh-pause');
+    const now = document.getElementById('refresh-now');
+    if (pause) pause.addEventListener('click', () => { auto.paused = !auto.paused; if (!auto.paused) auto.remaining = REFRESH_SECONDS; updateRefreshUi(); });
+    if (now) now.addEventListener('click', () => { refreshNow(); });
+    auto.timer = setInterval(() => {
+      if (auto.paused || auto.busy) return;
+      auto.remaining -= 1;
+      if (auto.remaining <= 0) { refreshNow(); } else { updateRefreshUi(); }
+    }, 1000);
+    updateRefreshUi();
+  }
 })();

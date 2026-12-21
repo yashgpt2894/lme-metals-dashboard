@@ -58,6 +58,16 @@
         <p class="masthead__subtitle">Official non-ferrous settlements, cash&ndash;3M spreads, warehouse stocks &amp; cash-settled ferrous forward curves.</p>
       </div>
       <div class="masthead__actions">
+      <div class="refresh-ctl" id="refresh-ctl" role="group" aria-label="Auto-refresh controls">
+        <span class="refresh-ctl__status">
+          <span class="refresh-ctl__dot" id="refresh-dot" aria-hidden="true"></span>
+          <span class="refresh-ctl__count mono" id="refresh-countdown">Refresh in 60s</span>
+        </span>
+        <button type="button" class="refresh-ctl__btn" id="refresh-pause" aria-pressed="false">Pause</button>
+        <button type="button" class="refresh-ctl__btn refresh-ctl__btn--primary" id="refresh-now">Refresh</button>
+        <span class="refresh-ctl__checked">Last checked <span class="mono" id="refresh-last-checked">&mdash;</span></span>
+        <span class="refresh-ctl__live mono" id="refresh-live-note"></span>
+      </div>
         <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false" aria-label="Switch to dark terminal theme">
           <svg class="theme-toggle__icon theme-toggle__icon--sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
@@ -116,6 +126,14 @@
           <input type="search" id="search-input" class="search-field__input" placeholder="Search metal, code, subgroup&hellip;" aria-label="Filter contracts by name, symbol, LME code, or subgroup" autocomplete="off">
           <button type="button" class="search-field__clear" id="search-clear" aria-label="Clear search" hidden>&times;</button>
           <kbd class="search-field__kbd" aria-hidden="true">/</kbd>
+        </div>
+
+        <div class="currency-ctl">
+          <div class="unit-toggle currency-toggle" id="currency-toggle" role="group" aria-label="Display currency">
+            <button type="button" class="unit-btn is-active" data-currency="INR" aria-pressed="true" title="Show prices in Indian rupees">INR &#8377;</button>
+            <button type="button" class="unit-btn" data-currency="USD" aria-pressed="false" title="Show prices in US dollars">USD $</button>
+          </div>
+          <a class="fx-pill mono" id="fx-pill" href="https://api.frankfurter.dev/v1/latest?from=USD&amp;to=INR" target="_blank" rel="noopener noreferrer" title="USD to INR rate">&mdash;</a>
         </div>
 
         <div class="unit-toggle" id="unit-toggle" role="group" aria-label="Weight pricing unit">

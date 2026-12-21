@@ -2,8 +2,8 @@ name: Refresh LME Metals Data
 
 on:
   schedule:
-    # Weekdays at 07:30 UTC (13:00 IST) and 17:30 UTC (23:00 IST) after LME official settlements
-    - cron: '30 7,17 * * 1-5'
+    # Hourly on weekdays
+    - cron: '0 * * * 1-5'
   workflow_dispatch:
 
 permissions:
