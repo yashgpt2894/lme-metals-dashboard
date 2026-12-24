@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
-  "fetchedAtUtc": "2026-12-24T05:42:53Z",
-  "fetchedAtIst": "2026-12-24 11:12 IST",
+  "fetchedAtUtc": "2026-12-24T13:37:18Z",
+  "fetchedAtIst": "2026-12-24 19:07 IST",
   "latestOfficialTradeDate": "2026-12-23",
   "counts": {
     "total": 17,
@@ -4851,11 +4851,11 @@
           "code": "SCF2027",
           "label": "Jan 2027",
           "expiration": "2027-01-29",
-          "price": 384.5,
-          "change": 0.0,
-          "changePct": 0.0,
-          "high": 384.5,
-          "low": 384.5
+          "price": 384.0,
+          "change": -0.5,
+          "changePct": -0.13,
+          "high": 384.0,
+          "low": 383.5
         },
         {
           "code": "SCG2027",
