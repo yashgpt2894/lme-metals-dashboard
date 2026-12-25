@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
-  "fetchedAtUtc": "2026-12-25T00:00:20Z",
-  "fetchedAtIst": "2026-12-25 05:30 IST",
+  "fetchedAtUtc": "2026-12-25T07:32:08Z",
+  "fetchedAtIst": "2026-12-25 13:02 IST",
   "latestOfficialTradeDate": "2026-12-23",
   "counts": {
     "total": 17,
@@ -12,28 +12,28 @@
   },
   "fx": {
     "EURUSD": {
-      "bid": 1.0673,
-      "ask": 1.0676,
-      "last": 1.0675,
-      "changePct": -0.26
+      "bid": 1.071,
+      "ask": 1.0711,
+      "last": 1.071,
+      "changePct": 0.33
     },
     "GBPUSD": {
-      "bid": 1.275,
-      "ask": 1.2751,
-      "last": 1.275,
-      "changePct": -0.37
+      "bid": 1.2804,
+      "ask": 1.2804,
+      "last": 1.2804,
+      "changePct": 0.42
     },
     "USDJPY": {
-      "bid": 161.82,
-      "ask": 161.83,
-      "last": 161.82,
-      "changePct": 0.13
+      "bid": 161.86,
+      "ask": 161.86,
+      "last": 161.86,
+      "changePct": 0.03
     },
     "USDCNY": {
       "bid": 6.7052,
       "ask": 6.7067,
       "last": 6.706,
-      "changePct": -0.09
+      "changePct": null
     },
     "usd_inr": 92.89,
     "date": "2026-12-24",
@@ -4574,7 +4574,7 @@
       "unit": "USD/t",
       "unitShort": "$/t",
       "convertibleWeight": true,
-      "tradeDate": "2026-12-23",
+      "tradeDate": "2026-12-24",
       "priceType": "Official LME Cash & 3-Month Settlement",
       "cash": 2820.0,
       "threeMonth": 2820.0,
@@ -4605,7 +4605,7 @@
       "unit": "USD/t",
       "unitShort": "$/t",
       "convertibleWeight": true,
-      "tradeDate": "2026-12-23",
+      "tradeDate": "2026-12-24",
       "priceType": "Official LME Cash & 3-Month Settlement",
       "cash": 2750.0,
       "threeMonth": 2750.0,
@@ -4636,12 +4636,12 @@
       "unit": "USD/t",
       "unitShort": "$/t",
       "convertibleWeight": true,
-      "tradeDate": "2026-12-23",
+      "tradeDate": "2026-12-24",
       "priceType": "Official LME Cash & 3-Month Settlement",
       "cash": 49165.0,
       "threeMonth": 49585.0,
       "change": null,
-      "changePct": 0.04,
+      "changePct": 0.0,
       "threeMonthChange": null,
       "threeMonthChangePct": 0.0,
       "change30dPct": null,
