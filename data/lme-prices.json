@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
-  "fetchedAtUtc": "2026-12-31T07:52:47Z",
-  "fetchedAtIst": "2026-12-31 13:22 IST",
+  "fetchedAtUtc": "2026-12-31T16:12:47Z",
+  "fetchedAtIst": "2026-12-31 21:42 IST",
   "latestOfficialTradeDate": "2026-12-30",
   "counts": {
     "total": 17,
@@ -35,8 +35,8 @@
       "last": null,
       "changePct": null
     },
-    "usd_inr": 93.68,
-    "date": "2026-12-30",
+    "usd_inr": 93.53,
+    "date": "2026-12-31",
     "source": "Frankfurter (ECB reference rates)",
     "sourceUrl": "https://api.frankfurter.dev/v1/latest?from=USD&to=INR"
   },
@@ -4851,11 +4851,11 @@
           "code": "SCF2027",
           "label": "Jan 2027",
           "expiration": "2027-01-29",
-          "price": 379.5,
-          "change": -2.5,
-          "changePct": -0.65,
-          "high": 379.5,
-          "low": 379.5
+          "price": 377.5,
+          "change": -2.0,
+          "changePct": -0.53,
+          "high": 377.5,
+          "low": 377.5
         },
         {
           "code": "SCG2027",
